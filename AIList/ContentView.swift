@@ -13,7 +13,11 @@ struct ContentView: View {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("Persönliche TODO-Liste")
+            List {
+                Text("Erstes TODO")
+                Text("Zweites TODO")
+            }
         }
         .padding()
     }
