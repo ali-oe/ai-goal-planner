@@ -68,15 +68,14 @@ This README serves as your primary documentation. Update it as your project evol
 
 ### Problem Statement (max. 500 words)
 
-    As a student achieving all your goals can be quite difficult. This is because of various kinds of reasons like the goals being too big, unclear or simply not knowing how to start. I need an
-    application that processes my goals and devides it into smaller chunks to make the goals more attainable. With that application I would know what to work on next to get to my goal a bit closer.
-    Besides from that, I want to be able to ask my application questions about my topics and concerns how to solve that tasks.
+As a student achieving all your goals can be quite difficult. This is because of various kinds of reasons like the goals being too big, unclear or simply not knowing how to start. 
+I need an application that processes my goals and devides it into smaller chunks to make the goals more attainable. With that application I would know what to work on next to get to my goal a bit closer. 
+Besides from that, I want to be able to ask my application questions about my topics and concerns how to solve that tasks.
 
 ### Requirements
 
 #### Functional Requirements (User Stories)
 
-*TODO: List the user stories that your app fulfills. These should be added to the GitLab product backlog as issues. Discuss and refine them with your tutor.*
 
 - As a user, I want to check the tasks which I have done so that I can track my progress
 - As a user, I want to see my progress in a bar, so that I know how far my goal is away
@@ -84,7 +83,6 @@ This README serves as your primary documentation. Update it as your project evol
 - As a user, I want to give the LLM a specific goal and get a list of chunked mini tasks so that I can achieve my goals more easily
 - As a user, I want to reorder the tasks so that I can keep an clear order
 
-For Example (an Expense Tracking App): As a [student], I want to [see all my monthly transactions] so that [I can make better financial decisions].
 
 #### Quality Attributes & External Constraints
 
