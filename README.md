@@ -81,7 +81,7 @@ This README serves as your primary documentation. Update it as your project evol
 - As a user, I want to check the tasks which I have done so that I can track my progress
 - As a user, I want to see my progress in a bar, so that I know how far my goal is away
 - As a user, I want to ask questions regarding the tasks so that I can understand everything
-- As a user, I want to give the LLM specific instructions so that I can personalize the tasks
+- As a user, I want to give the LLM a specific goal and get a list of chunked mini tasks so that I can achieve my goals more easily
 - As a user, I want to reorder the tasks so that I can keep an clear order
 
 For Example (an Expense Tracking App): As a [student], I want to [see all my monthly transactions] so that [I can make better financial decisions].
