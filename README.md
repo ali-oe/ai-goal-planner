@@ -1,5 +1,7 @@
 # Ali Ötgün's Intro Course App
 
+My name is Ali and I am studying Information Systems at TU München. I am participating at the iPraktikum.
+
 Welcome to your project repository! To pass the intro course, you will build a unique iOS app using SwiftUI. There are no limitations on the app’s functionality—be as creative as you like. Your app must, however, satisfy the **quality attributes & external constraints** specified in the course materials.
 
 ## Local development
