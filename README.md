@@ -99,10 +99,7 @@ Besides from that, I want to be able to ask my application questions about my to
 | ------------- | ------------- |
 | Goal | A Goal is a specific outcome the user wants. The tasks are designed to achieve this outcome |
 | Task | A Task describes what the user has to do in order to get a step closer to his goal. The tasks are created by an LLM and can be modified by the user |
-| Progress | The Progress describes how much the user contributed for achieving his goal |
-| Bar | A Bar is a Graphical Visualisation of the progress. It is filled up based on the percentage of the progress |
 | LLM | A LLM is an model to talk to AI. LLM's are used to create the tasks |
-| Order | An Order is a way to sort the tasks based on priority or doability |
 
 #### Analysis Object Model
 
