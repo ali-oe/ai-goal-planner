@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct IntrocourseAppApp: App {
+struct AIListApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
