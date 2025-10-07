@@ -97,8 +97,9 @@ Besides from that, I want to be able to ask my application questions about my to
 
 | Terms    | Definition      |
 | ------------- | ------------- |
-| example: Transaction | A transaction is when money moves out of one account in exchange for a product or service. |
-| ... | ... |
+| Goal | A Goal is a specific outcome the user wants. The tasks are designed to achieve this outcome |
+| Task | A Task describes what the user has to do in order to get a step closer to his goal. The tasks are created by an LLM and can be modified by the user |
+| LLM | A LLM is an model to talk to AI. LLM's are used to create the tasks |
 
 #### Analysis Object Model
 
