@@ -9,6 +9,4 @@ import Foundation
 
 struct Goal {
     let description: String
-    var achieved: Bool = false
-    var deadline: String
 }

@@ -9,22 +9,23 @@ import SwiftUI
 
 struct GoalsView: View {
     @State private var motivation: Int = 1
-    var list: [String] = ["Goal 1", "Goal 2", "Goal 3"]
+    var list: [Goal] = [Goal(description: "Goal 1"), Goal(description: "Goal 2"), Goal(description: "Goal 3")]
     var body: some View {
-        VStack {
+        NavigationStack {
             Text("Meine persönlichen Ziele")
                 .font(.title)
                 .fontWeight(.semibold)
-            List(list, id: \.self) {
-                goal in Text(goal)
+            ZStack {
+                List(list, id: \.description) {
+                    goal in Text(goal.description)
+                }
+                VStack {
+                    Spacer()
+                    Button("aktuelle Motivation \(motivation)") {
+                        motivation += 1
+                    }
+                }
             }
-            .padding()
-            
-            
-            Button("aktuelle Motivation \(motivation)") {
-                motivation += 1
-            }
-            
         }
     }
 }
