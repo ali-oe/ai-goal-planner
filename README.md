@@ -103,13 +103,12 @@ Besides from that, I want to be able to ask my application questions about my to
 
 #### Analysis Object Model
 
-*TODO: Add an analysis object model diagram showing relationships between key entities in your app.*
 
 * **Instructions:** Create with [apollon](https://apollon.ase.cit.tum.de), [draw.io](https://draw.io) or alternatives, export as an **image** and insert it directly (no links, **no SVG**).
 
 Inserting an image in Markdown:
 ``` 
-![Alt text](image path)
+![UML-Diagram](images/UML.png)
 ``` 
 
 ### Architecture
