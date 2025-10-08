@@ -7,12 +7,19 @@
 
 import SwiftUI
 
+
 struct GoalDetailView: View {
+    var goal: Goal
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            NavigationStack {
+                Text("aktuelles")
+            }            
+        }
     }
 }
 
 #Preview {
-    GoalDetailView()
+    GoalDetailView(goal: Goal(name: "goal"))
 }
