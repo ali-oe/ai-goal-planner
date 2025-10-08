@@ -43,6 +43,9 @@ struct GoalsView: View {
                     }
                 }
             }
+            .sheet(isPresented: $showAddGoalSheet) {
+                AddGoalView(goals: $goals)
+            }
             
         }
     }
