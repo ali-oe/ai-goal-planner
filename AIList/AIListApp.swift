@@ -11,7 +11,7 @@ import SwiftUI
 struct AIListApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            GoalsView()
                 .modelContainer(for: Goal.self)
         }
     }
