@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Task: Identifiable{
+struct Task: Identifiable {
     let id = UUID()
     var description: String = ""
     var isCompleted: Bool = false
