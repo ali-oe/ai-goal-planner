@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct AddGoalView: View {
     @Environment(\.dismiss) private var dismiss
-    @Binding var goals: [Goal]
+    @Binding var goal: Goal
+    @Environment(\.modelContext) private var context
     @State private var text: String = ""
-    
+
     var body: some View {
         NavigationStack {
             Form {
@@ -29,15 +31,11 @@ struct AddGoalView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Hinzufügen") {
-                        goals.append(Goal(description: text))
+                        context.insert(Goal(name: text))
                         dismiss()
                     }
                 }
             }
         }
     }
-}
-
-#Preview {
-    AddGoalView(goals: .constant([Goal(description: "Demo")]))
 }

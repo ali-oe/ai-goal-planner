@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct GoalsView: View {
     @State private var motivation: Int = 1
-    @State private var goals: [Goal] = []
+    @Query private var goals: [Goal]
+    @Environment(\.modelContext) private var context
     @State private var showAddGoalSheet = false
-    @State private var newGoalText = ""
+    @State private var newGoal = Goal(name: "")
     
     
     var body: some View {
@@ -23,10 +25,12 @@ struct GoalsView: View {
                 
                 List {
                     ForEach(goals) { goal in
-                        Text(goal.description)
+                        Text(goal.name)
                     }
                     .onDelete { offsets in
-                        goals.remove(atOffsets: offsets)
+                        for offset in offsets {
+                            context.delete(goals[offset])
+                        }
                     }
                 }
                 
@@ -45,7 +49,7 @@ struct GoalsView: View {
                 }
             }
             .sheet(isPresented: $showAddGoalSheet) {
-                AddGoalView(goals: $goals)
+                AddGoalView(goal: $newGoal)
             }
         }
     }
@@ -53,4 +57,5 @@ struct GoalsView: View {
 
 #Preview {
     GoalsView()
+        .modelContainer(for: Goal.self)
 }

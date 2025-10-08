@@ -6,9 +6,13 @@
 //
 
 import Foundation
+import SwiftData
 
-struct Goal: Identifiable {
-    let id = UUID()
-    let description: String
-    var tasks: [String] = []
+@Model
+class Goal {
+    var name: String
+    
+    init(name: String) {
+        self.name = name
+    }
 }

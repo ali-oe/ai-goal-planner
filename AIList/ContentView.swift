@@ -9,17 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Persönliche TODO-Liste")
-            List {
-                Text("Erstes TODO")
-                Text("Zweites TODO")
-            }
-        }
-        .padding()
+        GoalsView()
     }
 }
 
