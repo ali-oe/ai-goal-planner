@@ -12,14 +12,14 @@ struct GoalDetailView: View {
     var goal: Goal
     
     var body: some View {
-        VStack {
-            NavigationStack {
-                Text("aktuelles")
-            }            
+        NavigationStack {
         }
+        .navigationTitle(Text(goal.name))
     }
 }
 
 #Preview {
-    GoalDetailView(goal: Goal(name: "goal"))
+    NavigationStack {
+        GoalDetailView(goal: Goal(name: "goal"))
+    }
 }
