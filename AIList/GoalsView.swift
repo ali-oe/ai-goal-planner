@@ -25,7 +25,9 @@ struct GoalsView: View {
                 
                 List {
                     ForEach(goals) { goal in
-                        Text(goal.name)
+                        NavigationLink(destination: GoalDetailView()) {
+                            Text(goal.name)
+                        }
                     }
                     .onDelete { offsets in
                         for offset in offsets {
