@@ -25,7 +25,7 @@ struct GoalsView: View {
                 
                 List {
                     ForEach(goals) { goal in
-                        NavigationLink(destination: GoalDetailView()) {
+                        NavigationLink(destination: GoalDetailView(goal: goal)) {
                             Text(goal.name)
                         }
                     }
