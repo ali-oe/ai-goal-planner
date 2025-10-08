@@ -7,6 +7,7 @@
 
 import Foundation
 
-struct Goal {
+struct Goal: Identifiable {
+    let id: UUID = UUID()
     let description: String
 }
