@@ -36,7 +36,6 @@ struct AddGoalView: View {
             }
         }
     }
-    
 }
 
 #Preview {

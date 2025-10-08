@@ -8,6 +8,7 @@
 import Foundation
 
 struct Goal: Identifiable {
-    let id: UUID = UUID()
+    let id = UUID()
     let description: String
+    var tasks: [String] = []
 }

@@ -9,14 +9,13 @@ import SwiftUI
 
 struct GoalsView: View {
     @State private var motivation: Int = 1
-    @State private var goals: [Goal] = [Goal(description: "Goal 1"), Goal(description: "Goal 2"), Goal(description: "Goal 3")]
+    @State private var goals: [Goal] = []
     @State private var showAddGoalSheet = false
     @State private var newGoalText = ""
     
     
     var body: some View {
         NavigationStack {
-            
             VStack {
                 Text("Meine persönlichen Ziele")
                     .font(.title)
@@ -35,7 +34,6 @@ struct GoalsView: View {
                     motivation += 1
                 }
                 .padding()
-            
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -49,7 +47,6 @@ struct GoalsView: View {
             .sheet(isPresented: $showAddGoalSheet) {
                 AddGoalView(goals: $goals)
             }
-            
         }
     }
 }
