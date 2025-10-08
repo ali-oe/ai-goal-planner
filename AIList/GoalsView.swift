@@ -26,6 +26,9 @@ struct GoalsView: View {
                     ForEach(goals) { goal in
                         Text(goal.description)
                     }
+                    .onDelete { offsets in
+                        goals.remove(atOffsets: offsets)
+                    }
                 }
                 
                 Button("aktuelle Motivation \(motivation)") {
