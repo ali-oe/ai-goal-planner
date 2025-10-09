@@ -10,7 +10,7 @@ import SwiftData
 
 struct GoalsView: View {
     @State private var motivation: Int = 1
-    @Query private var goals: [Goal]
+    @Query(sort: \Goal.name) private var goals: [Goal]
     @Environment(\.modelContext) private var context
     @State private var showAddGoalSheet = false
     @State private var newGoal = Goal(name: "")
@@ -19,14 +19,10 @@ struct GoalsView: View {
     var body: some View {
         NavigationStack {
             VStack {
-                Text("Meine persönlichen Ziele")
-                    .font(.title)
-                    .fontWeight(.semibold)
-                
                 List {
                     ForEach(goals) { goal in
                         NavigationLink(destination: GoalDetailView(goal: goal)) {
-                            Text(goal.name)
+                            GoalListRow(goal: goal)
                         }
                     }
                     .onDelete { offsets in
@@ -35,12 +31,8 @@ struct GoalsView: View {
                         }
                     }
                 }
-                
-                Button("aktuelle Motivation \(motivation)") {
-                    motivation += 1
-                }
-                .padding()
             }
+            .navigationTitle("Persönlichen Ziele")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -49,9 +41,13 @@ struct GoalsView: View {
                         Image(systemName: "plus")
                     }
                 }
+                
+                ToolbarItem(placement: .topBarLeading) {
+                    EditButton()
+                }
             }
             .sheet(isPresented: $showAddGoalSheet) {
-                AddGoalView(goal: $newGoal)
+                AddGoalView(goal: newGoal)
             }
         }
     }
@@ -59,5 +55,5 @@ struct GoalsView: View {
 
 #Preview {
     GoalsView()
-        .modelContainer(for: Goal.self)
+        .modelContainer(SampleData.shared.modelContainer)
 }
