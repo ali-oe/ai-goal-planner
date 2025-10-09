@@ -7,21 +7,23 @@
 
 import SwiftUI
 import SwiftData
+import ConfettiSwiftUI
 
 
 struct GoalDetailView: View {
     @Bindable var goal: Goal
     @Environment(\.modelContext) private var context
-    
-    
     @State private var newTask: Task?
+    @State private var trigger: Int = 0
 
     
     var body: some View {
         NavigationStack {
             List {
                 ForEach(goal.tasks) { task in
-                    TaskListRow(task: task)
+                    TaskListRow(task: task, onCompleted: {
+                        trigger += 1
+                    })
                 }
                 .onDelete { offsets in
                     for offset in offsets {
@@ -43,6 +45,7 @@ struct GoalDetailView: View {
                     TaskDetail(task: task)
                 }
             }
+            .confettiCannon(trigger: $trigger)
         }
         .navigationTitle(Text(goal.name))
     }
