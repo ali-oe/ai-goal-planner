@@ -6,10 +6,17 @@
 //
 
 import Foundation
+import SwiftData
 
-struct Task: Identifiable {
-    let id = UUID()
-    var description: String = ""
+@Model
+class Task {
+    var name: String = ""
     var isCompleted: Bool = false
     var priority: Int = 0
+    
+    init(name: String, isCompleted: Bool, priority: Int) {
+        self.name = name
+        self.isCompleted = isCompleted
+        self.priority = priority
+    }
 }
