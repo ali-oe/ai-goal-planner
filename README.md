@@ -115,14 +115,13 @@ Inserting an image in Markdown:
 
 #### Subsystem Decomposition
 
-*TODO: Break down your app into its main subsystems (e.g., UI layer, networking, data/persistence, domain/logic, feature modules). Describe responsibilities, main data flows, and key dependencies. A simple diagram is encouraged.*
+![Subsystem Composition](images/Composition.png)
 
-* Subsystem A — responsibilities, key types, inbound/outbound data
-* Subsystem B — ...
-* ...
+* Subsystem AIListServer — API Calls to LLM
+* Subsystem AIListApp — create Goals, Tasks
+
 
 ---
 
-*Replace placeholders and keep this document current. It’s both your planning guide and part of your final deliverable.*
 
 Happy coding!
