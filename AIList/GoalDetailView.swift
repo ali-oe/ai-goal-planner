@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 
 struct GoalDetailView: View {
@@ -17,23 +18,19 @@ struct GoalDetailView: View {
     var body: some View {
         NavigationStack {
             List {
-                
             }
             .toolbar {
                 ToolbarItem {
-                    Button("Add task", systemImage: "plus", action: addTask) 
+                    Button("Add task", systemImage: "plus", action: addTask)
                 }
             }
         }
         .navigationTitle(Text(goal.name))
     }
     
-    
-    
-    
-    //TODO: priority and goalID have to be adjusted
+    //TODO: priority have to be adjusted
     private func addTask() {
-        let newTask = Task(name: "", isCompleted: false, priority: 0, goalID: 1)
+        let newTask = Task(name: "", isCompleted: false, priority: 0, goal: goal)
         context.insert(newTask)
         self.newTask = newTask
     }
@@ -41,8 +38,7 @@ struct GoalDetailView: View {
 
 #Preview {
     NavigationStack {
-        GoalDetailView(goal: Goal(name: "goal"))
+        GoalDetailView(goal: SampleData.shared.goal)
             .modelContainer(SampleData.shared.modelContainer)
     }
-    
 }

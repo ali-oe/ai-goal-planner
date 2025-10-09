@@ -10,12 +10,14 @@ import SwiftData
 
 @Model
 class Goal {
-    var uid: UUID
     var name: String
     
+    @Relationship(deleteRule: .cascade, inverse: \Task.goal)
+    var tasks: [Task]
+    
     init(name: String) {
-        self.uid = UUID()
         self.name = name
+        self.tasks = []
     }
     
     static let sampleData = [
@@ -25,4 +27,11 @@ class Goal {
         Goal(name: "Goal 4"),
         Goal(name: "Goal 5"),
     ]
+    
+    private func addTask(task: Task) {
+        self.tasks.append(task)
+    }
+    private func addTasks(tasks: [Task]) {
+        self.tasks.append(contentsOf: tasks)
+    }
 }
