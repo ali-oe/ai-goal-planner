@@ -6,7 +6,7 @@ packages:
     url: https://github.com/apple/swift-collections 
     from: 1.3.0
   ConfettiSwiftUI
-    https://github.com/simibac/ConfettiSwiftUI
+    url: https://github.com/simibac/ConfettiSwiftUI
     from: 2.0.3
 
 
