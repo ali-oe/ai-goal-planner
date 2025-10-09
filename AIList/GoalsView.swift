@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import ConfettiSwiftUI
 
 struct GoalsView: View {
     @State private var motivation: Int = 1
@@ -14,15 +15,17 @@ struct GoalsView: View {
     @Environment(\.modelContext) private var context
     @State private var showAddGoalSheet = false
     @State private var newGoal = Goal(name: "")
-    
+    @State private var trigger = 0
     
     var body: some View {
         NavigationStack {
-            VStack {
+            ZStack {
                 List {
                     ForEach(goals) { goal in
                         NavigationLink(destination: GoalDetailView(goal: goal)) {
-                            GoalListRow(goal: goal)
+                            GoalListRow(goal: goal, onCompleted: {
+                                trigger += 1
+                            })
                         }
                     }
                     .onDelete { offsets in
@@ -49,6 +52,7 @@ struct GoalsView: View {
             .sheet(isPresented: $showAddGoalSheet) {
                 AddGoalView(goal: newGoal)
             }
+            .confettiCannon(trigger: $trigger)
         }
     }
 }

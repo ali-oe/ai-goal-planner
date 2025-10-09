@@ -9,11 +9,15 @@ import SwiftUI
 
 struct TaskListRow: View {
     @Bindable var task: Task
+    var onCompleted: (() -> Void)?
+
     var body: some View {
         HStack {
             Button {
                 withAnimation {
+                    let was = task.isCompleted
                     task.isCompleted.toggle()
+                    if !was && task.isCompleted { onCompleted?() }
                 }
             } label: {
                 Image(systemName: task.isCompleted ? "checkmark.circle.fill" : "circle")
