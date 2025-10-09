@@ -21,6 +21,9 @@ class SampleData {
     var goal: Goal {
         Goal.sampleData.first!
     }
+    var task: Task {
+        Task.sampleData.first!
+    }
     
     private init() {
         let schema = Schema([

@@ -10,7 +10,7 @@ import SwiftData
 
 
 struct GoalDetailView: View {
-    var goal: Goal
+    @Bindable var goal: Goal
     @Environment(\.modelContext) private var context
     @State private var newTask: Task?
 
@@ -18,10 +18,24 @@ struct GoalDetailView: View {
     var body: some View {
         NavigationStack {
             List {
+                ForEach(goal.tasks) { task in
+                    Text(task.name.isEmpty ? "Neue Aufgabe" : task.name)
+                }
+                .onDelete { offsets in
+                    for offset in offsets {
+                        context.delete(goal.tasks[offset])
+                    }
+                }
             }
+
             .toolbar {
                 ToolbarItem {
                     Button("Add task", systemImage: "plus", action: addTask)
+                }
+            }
+            .sheet(item: $newTask) { task in
+                NavigationStack {
+                    TaskDetail(task: task)
                 }
             }
         }
@@ -33,6 +47,7 @@ struct GoalDetailView: View {
         let newTask = Task(name: "", isCompleted: false, priority: 0, goal: goal)
         context.insert(newTask)
         self.newTask = newTask
+        goal.tasks.append(newTask)
     }
 }
 
