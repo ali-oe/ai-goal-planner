@@ -21,4 +21,13 @@ class Task {
         self.priority = priority
         self.goalID = goalID
     }
+    
+    static let sampleData = [
+        Task(name: "Task 1", isCompleted: false, priority: 0, goalID: 1),
+        Task(name: "Task 2", isCompleted: false, priority: 0, goalID: 1),
+        Task(name: "Task 3", isCompleted: false, priority: 0, goalID: 1),
+        Task(name: "Task 4", isCompleted: false, priority: 0, goalID: 1),
+        Task(name: "Task 5", isCompleted: false, priority: 0, goalID: 1),
+        
+    ]
 }

@@ -12,7 +12,7 @@ struct AIListApp: App {
     var body: some Scene {
         WindowGroup {
             GoalsView()
-                .modelContainer(for: Goal.self)
+                .modelContainer(SampleData.shared.modelContainer)
         }
     }
 }

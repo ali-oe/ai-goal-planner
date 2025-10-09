@@ -15,4 +15,12 @@ class Goal {
     init(name: String) {
         self.name = name
     }
+    
+    static let sampleData = [
+        Goal(name: "Goal 1"),
+        Goal(name: "Goal 2"),
+        Goal(name: "Goal 3"),
+        Goal(name: "Goal 4"),
+        Goal(name: "Goal 5"),
+    ]
 }

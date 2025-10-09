@@ -25,4 +25,5 @@ struct TaskListView: View {
 
 #Preview {
     TaskListView()
+        .modelContainer(SampleData.shared.modelContainer)
 }
