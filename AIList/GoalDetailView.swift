@@ -21,20 +21,7 @@ struct GoalDetailView: View {
         NavigationStack {
             List {
                 ForEach(goal.tasks) { task in
-                    HStack {
-                        Button {
-                            withAnimation {
-                                task.isCompleted.toggle()
-                            }
-                        } label: {
-                            Image(systemName: task.isCompleted ? "checkmark.circle.fill" : "circle")
-                                .imageScale(.large)
-                        }
-                        .buttonStyle(.plain)
-
-                        
-                        Text(task.name.isEmpty ? "Neue Aufgabe" : task.name)
-                    }
+                    TaskListRow(task: task)
                 }
                 .onDelete { offsets in
                     for offset in offsets {
@@ -46,6 +33,9 @@ struct GoalDetailView: View {
             .toolbar {
                 ToolbarItem {
                     Button("Add task", systemImage: "plus", action: addTask)
+                }
+                ToolbarItem(placement: .topBarLeading) {
+                    EditButton()
                 }
             }
             .sheet(item: $newTask) { task in
