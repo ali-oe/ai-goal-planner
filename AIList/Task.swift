@@ -27,7 +27,6 @@ class Task {
         Task(name: "Task 2", isCompleted: false, priority: 0, goalID: 1),
         Task(name: "Task 3", isCompleted: false, priority: 0, goalID: 1),
         Task(name: "Task 4", isCompleted: false, priority: 0, goalID: 1),
-        Task(name: "Task 5", isCompleted: false, priority: 0, goalID: 1),
-        
+        Task(name: "Task 5", isCompleted: false, priority: 0, goalID: 1),        
     ]
 }

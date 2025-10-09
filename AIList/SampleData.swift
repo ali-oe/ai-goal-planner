@@ -18,6 +18,10 @@ class SampleData {
         modelContainer.mainContext
     }
     
+    var goal: Goal {
+        Goal.sampleData.first!
+    }
+    
     private init() {
         let schema = Schema([
             Goal.self,

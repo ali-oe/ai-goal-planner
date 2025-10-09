@@ -10,7 +10,7 @@ import SwiftData
 
 struct AddGoalView: View {
     @Environment(\.dismiss) private var dismiss
-    @Binding var goal: Goal
+    @Bindable var goal: Goal
     @Environment(\.modelContext) private var context
     @State private var text: String = ""
 
@@ -40,3 +40,6 @@ struct AddGoalView: View {
     }
 }
 
+#Preview {
+    AddGoalView(goal: SampleData.shared.goal)
+}

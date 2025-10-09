@@ -19,7 +19,8 @@ struct GoalDetailView: View {
 }
 
 #Preview {
-    GoalDetailView(goal: Goal(name: "goal"))
-        .modelContainer(SampleData.shared.modelContainer)
-    
+    NavigationStack {
+        GoalDetailView(goal: Goal(name: "goal"))
+            .modelContainer(SampleData.shared.modelContainer)
+    }
 }

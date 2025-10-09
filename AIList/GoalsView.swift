@@ -49,9 +49,13 @@ struct GoalsView: View {
                         Image(systemName: "plus")
                     }
                 }
+                
+                ToolbarItem(placement: .topBarLeading) {
+                    EditButton()
+                }
             }
             .sheet(isPresented: $showAddGoalSheet) {
-                AddGoalView(goal: $newGoal)
+                AddGoalView(goal: newGoal)
             }
         }
     }
