@@ -10,9 +10,11 @@ import SwiftData
 
 @Model
 class Goal {
+    var uid: UUID
     var name: String
     
     init(name: String) {
+        self.uid = UUID()
         self.name = name
     }
     
