@@ -11,6 +11,7 @@ import SwiftData
 @Model
 class Goal {
     var name: String
+    var isCompleted: Bool = false
     
     @Relationship(deleteRule: .cascade, inverse: \Task.goal)
     var tasks: [Task]
