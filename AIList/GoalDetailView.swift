@@ -6,20 +6,59 @@
 //
 
 import SwiftUI
+import SwiftData
 
 
 struct GoalDetailView: View {
-    var goal: Goal
+    @Bindable var goal: Goal
+    @Environment(\.modelContext) private var context
+    
+    
+    @State private var newTask: Task?
+
     
     var body: some View {
         NavigationStack {
+            List {
+                ForEach(goal.tasks) { task in
+                    TaskListRow(task: task)
+                }
+                .onDelete { offsets in
+                    for offset in offsets {
+                        context.delete(goal.tasks[offset])
+                    }
+                }
+            }
+
+            .toolbar {
+                ToolbarItem {
+                    Button("Add task", systemImage: "plus", action: addTask)
+                }
+                ToolbarItem(placement: .topBarLeading) {
+                    EditButton()
+                }
+            }
+            .sheet(item: $newTask) { task in
+                NavigationStack {
+                    TaskDetail(task: task)
+                }
+            }
         }
         .navigationTitle(Text(goal.name))
+    }
+    
+    //TODO: priority have to be adjusted
+    private func addTask() {
+        let newTask = Task(name: "", isCompleted: false, priority: 0, goal: goal)
+        context.insert(newTask)
+        self.newTask = newTask
+        goal.tasks.append(newTask)
     }
 }
 
 #Preview {
     NavigationStack {
-        GoalDetailView(goal: Goal(name: "goal"))
+        GoalDetailView(goal: SampleData.shared.goal)
+            .modelContainer(SampleData.shared.modelContainer)
     }
 }
