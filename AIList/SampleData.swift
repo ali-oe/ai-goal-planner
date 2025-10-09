@@ -19,10 +19,10 @@ class SampleData {
     }
     
     var goal: Goal {
-        Goal.sampleData.first!
+        Goal.sampleData[0]
     }
     var task: Task {
-        Task.sampleData.first!
+        Task.sampleData[0]
     }
     
     private init() {

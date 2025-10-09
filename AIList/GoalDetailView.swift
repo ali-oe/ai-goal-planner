@@ -12,6 +12,8 @@ import SwiftData
 struct GoalDetailView: View {
     @Bindable var goal: Goal
     @Environment(\.modelContext) private var context
+    
+    
     @State private var newTask: Task?
 
     
@@ -19,7 +21,20 @@ struct GoalDetailView: View {
         NavigationStack {
             List {
                 ForEach(goal.tasks) { task in
-                    Text(task.name.isEmpty ? "Neue Aufgabe" : task.name)
+                    HStack {
+                        Button {
+                            withAnimation {
+                                task.isCompleted.toggle()
+                            }
+                        } label: {
+                            Image(systemName: task.isCompleted ? "checkmark.circle.fill" : "circle")
+                                .imageScale(.large)
+                        }
+                        .buttonStyle(.plain)
+
+                        
+                        Text(task.name.isEmpty ? "Neue Aufgabe" : task.name)
+                    }
                 }
                 .onDelete { offsets in
                     for offset in offsets {

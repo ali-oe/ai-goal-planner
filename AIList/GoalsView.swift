@@ -19,10 +19,6 @@ struct GoalsView: View {
     var body: some View {
         NavigationStack {
             VStack {
-                Text("Meine persönlichen Ziele")
-                    .font(.title)
-                    .fontWeight(.semibold)
-                
                 List {
                     ForEach(goals) { goal in
                         NavigationLink(destination: GoalDetailView(goal: goal)) {
@@ -36,11 +32,8 @@ struct GoalsView: View {
                     }
                 }
                 
-                Button("aktuelle Motivation \(motivation)") {
-                    motivation += 1
-                }
-                .padding()
             }
+            .navigationTitle("Persönlichen Ziele")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
