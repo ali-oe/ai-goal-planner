@@ -31,7 +31,6 @@ struct GoalsView: View {
                         }
                     }
                 }
-                
             }
             .navigationTitle("Persönlichen Ziele")
             .toolbar {
