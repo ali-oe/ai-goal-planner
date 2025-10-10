@@ -8,7 +8,7 @@
 import Foundation
 
 enum Secret {
-    static let apiKey: String = ""
+    static let apiKey: String = "REDACTED"
 }
 
 struct Network {
@@ -66,5 +66,35 @@ struct Network {
 
         let decoded = try JSONDecoder().decode(APIResponse.self, from: data)
         return decoded.choices.first?.message.content ?? "Keine Antwort erhalten."
+    }
+    
+    func createList(goal: Goal) async throws -> [Task] {
+        let prompt = """
+        Erstelle eine Liste von 3 konkreten To-Do-Aufgaben, um das Ziel zu erreichen: "\(goal)".
+
+        🔹 Die Aufgaben sollen **einfach und umsetzbar** sein.
+        🔹 Die Aufgaben sollen **maximal 35 Zeichen** sein.
+        🔹 Verwende **keine Aufzählungszeichen** oder Nummerierungen.
+        🔹 Trenne die Aufgaben **nur durch Kommas**.
+        🔹 Gib **nur die Aufgaben selbst** zurück, kein erklärender Text.
+
+        Beispiel:
+        Ziel: Gesünder leben
+        Antwort: Täglich 10 Minuten meditieren, 3 Liter Wasser trinken, 8 Stunden schlafen, 30 Minuten spazieren gehen
+        """
+
+        let output: String = try await sendMessage(text: prompt)
+        let sep_output = output
+            .components(separatedBy: ",")              // Trenne an jedem Komma
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) } // Entferne Leerzeichen
+            .filter { !$0.isEmpty }                    // Entferne leere Einträge
+
+        var list: [Task] = []
+        
+        for task in sep_output {
+            list.append(Task(name: task, isCompleted: false, priority: 0))
+        }
+        
+        return list
     }
 }
