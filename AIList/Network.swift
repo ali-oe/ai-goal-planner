@@ -8,7 +8,7 @@
 import Foundation
 
 enum Secret {
-    static let apiKey: String = "REDACTED"
+    static let apiKey: String = ""
 }
 
 struct Network {
