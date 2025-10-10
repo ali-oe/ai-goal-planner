@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct TaskListRow: View {
+struct TaskListCell: View {
     @Bindable var task: Tasks
     var onCompleted: (() -> Void)?
 
@@ -32,5 +32,5 @@ struct TaskListRow: View {
 }
 
 #Preview {
-    TaskListRow(task: SampleData.self.shared.task)
+    TaskListCell(task: SampleData.self.shared.task)
 }

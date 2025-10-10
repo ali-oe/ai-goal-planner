@@ -24,7 +24,7 @@ struct GoalDetailView: View {
             VStack {
                 List {
                     ForEach(goal.tasks) { task in
-                        TaskListRow(task: task, onCompleted: {
+                        TaskListCell(task: task, onCompleted: {
                             trigger += 1
                         })
                     }
@@ -59,7 +59,6 @@ struct GoalDetailView: View {
                                 context.insert(t)
                                 goal.tasks.append(t)
                             }
-                            goal.tasks.append(contentsOf: generated)
 
                         } catch {
                             print("Network error:", error)
