@@ -50,19 +50,22 @@ struct Network {
 
         guard (200..<300).contains(http.statusCode) else {
             let errorText = String(data: data, encoding: .utf8) ?? ""
-            throw NSError(domain: "LLM", code: http.statusCode,userInfo: [NSLocalizedDescriptionKey: "HTTP \(http.statusCode): \(errorText.prefix(200))"])
+            throw NSError(domain: "LLM", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "HTTP \(http.statusCode): \(errorText.prefix(200))"])
         }
 
         // decode Response
         struct APIResponse: Decodable {
-            struct Choice: Decodable {
-                struct Message: Decodable {
-                    let content: String
-                }
-                let message: Message
-            }
-            let choices: [Choice]
+            let choices: [APIResponseChoice]
         }
+
+        struct APIResponseChoice: Decodable {
+            let message: APIResponseMessage
+        }
+
+        struct APIResponseMessage: Decodable {
+            let content: String
+        }
+
 
         let decoded = try JSONDecoder().decode(APIResponse.self, from: data)
         return decoded.choices.first?.message.content ?? "Keine Antwort erhalten."

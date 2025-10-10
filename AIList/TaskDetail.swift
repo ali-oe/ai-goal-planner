@@ -20,6 +20,7 @@ struct TaskDetail: View {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Abbrechen") {
                     let goal = task.goal!
+
                     if let index = goal.tasks.firstIndex(where: { $0.id == task.id }) {
                         goal.tasks.remove(at: index)
                     }
@@ -34,11 +35,9 @@ struct TaskDetail: View {
                 }
             }
         }
-        
     }
 }
 
 #Preview {
     TaskDetail(task: SampleData.shared.task)
-        
 }

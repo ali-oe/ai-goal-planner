@@ -16,8 +16,6 @@ struct GoalDetailView: View {
     @State private var newTask: Tasks?
     @State private var trigger: Int = 0
     private let network = Network()
-
-
     
     var body: some View {
         NavigationStack {
@@ -59,7 +57,6 @@ struct GoalDetailView: View {
                                 context.insert(t)
                                 goal.tasks.append(t)
                             }
-
                         } catch {
                             print("Network error:", error)
                         }
