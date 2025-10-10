@@ -20,7 +20,6 @@ struct SettingsManagerView: View {
         }
     }
 }
-
 #Preview {
     SettingsManagerView(settingsManager: SettingsManager())
 }
