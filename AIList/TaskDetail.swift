@@ -19,7 +19,9 @@ struct TaskDetail: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Abbrechen") {
-                    let goal = task.goal!
+                    guard let goal = task.goal else {
+                        return
+                    }
 
                     if let index = goal.tasks.firstIndex(where: { $0.id == task.id }) {
                         goal.tasks.remove(at: index)
