@@ -23,7 +23,7 @@ struct GoalsView: View {
                 List {
                     ForEach(goals) { goal in
                         NavigationLink(destination: GoalDetailView(goal: goal)) {
-                            GoalListRow(goal: goal, onCompleted: {
+                            GoalListCell(goal: goal, onCompleted: {
                                 trigger += 1
                             })
                         }
