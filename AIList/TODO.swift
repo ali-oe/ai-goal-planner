@@ -9,7 +9,7 @@ import Foundation
 import SwiftData
 
 @Model
-class Task {
+class TASK {
     var name: String = ""
     var isCompleted: Bool = false
     var priority: Int = 0
@@ -23,10 +23,10 @@ class Task {
     }
     
     static let sampleData = [
-        Task(name: "Task 1", isCompleted: false, priority: 0, goal: Goal.sampleData[0]),
-        Task(name: "Task 2", isCompleted: false, priority: 0, goal: Goal.sampleData[0]),
-        Task(name: "Task 3", isCompleted: false, priority: 0, goal: Goal.sampleData[1]),
-        Task(name: "Task 4", isCompleted: false, priority: 0, goal: Goal.sampleData[1]),
-        Task(name: "Task 5", isCompleted: false, priority: 0, goal: Goal.sampleData[2]),
+        TASK(name: "Task 1", isCompleted: false, priority: 0, goal: Goal.sampleData[0]),
+        TASK(name: "Task 2", isCompleted: false, priority: 0, goal: Goal.sampleData[0]),
+        TASK(name: "Task 3", isCompleted: false, priority: 0, goal: Goal.sampleData[1]),
+        TASK(name: "Task 4", isCompleted: false, priority: 0, goal: Goal.sampleData[1]),
+        TASK(name: "Task 5", isCompleted: false, priority: 0, goal: Goal.sampleData[2]),
     ]
 }

@@ -68,7 +68,7 @@ struct Network {
         return decoded.choices.first?.message.content ?? "Keine Antwort erhalten."
     }
     
-    func createList(goal: Goal) async throws -> [Task] {
+    func createList(goal: Goal) async throws -> [Tasks] {
         let prompt = """
         Erstelle eine Liste von 3 konkreten To-Do-Aufgaben, um das Ziel zu erreichen: "\(goal)".
 
@@ -89,10 +89,10 @@ struct Network {
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) } // Entferne Leerzeichen
             .filter { !$0.isEmpty }                    // Entferne leere Einträge
 
-        var list: [Task] = []
+        var list: [Tasks] = []
         
         for task in sep_output {
-            list.append(Task(name: task, isCompleted: false, priority: 0))
+            list.append(Tasks(name: task, isCompleted: false, priority: 0))
         }
         
         return list

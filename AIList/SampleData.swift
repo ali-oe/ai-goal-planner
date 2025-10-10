@@ -21,14 +21,14 @@ class SampleData {
     var goal: Goal {
         Goal.sampleData[0]
     }
-    var task: Task {
-        Task.sampleData[0]
+    var task: Tasks {
+        Tasks.sampleData[0]
     }
     
     private init() {
         let schema = Schema([
             Goal.self,
-            Task.self
+            Tasks.self
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         
@@ -45,7 +45,7 @@ class SampleData {
         for goal in Goal.sampleData {
             context.insert(goal)
         }
-        for task in Task.sampleData {
+        for task in Tasks.sampleData {
             context.insert(task)
         }
     }

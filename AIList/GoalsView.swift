@@ -40,9 +40,6 @@ struct GoalsView: View {
                                 })
                             }
                         }
-                        
-                        
-                        
                     }
                     .onDelete { offsets in
                         for offset in offsets {
@@ -60,7 +57,6 @@ struct GoalsView: View {
                         Image(systemName: "plus")
                     }
                 }
-                
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
                         showingSettings = true
@@ -68,7 +64,6 @@ struct GoalsView: View {
                         Label("Settings", systemImage: "gear")
                     }
                 }
-
             }
             .sheet(isPresented: $showAddGoalSheet) {
                 AddGoalView(goal: newGoal)

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct TaskListRow: View {
-    @Bindable var task: Task
+    @Bindable var task: Tasks
     var onCompleted: (() -> Void)?
 
     var body: some View {

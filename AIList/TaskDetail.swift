@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct TaskDetail: View {
-    @Bindable var task: Task
+    @Bindable var task: Tasks
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     var body: some View {

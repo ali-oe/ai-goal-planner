@@ -15,7 +15,7 @@ struct AIListApp: App {
     var body: some Scene {
         WindowGroup {
             GoalsView()
-                .modelContainer(for: [Goal.self, Task.self])
+                .modelContainer(for: [Goal.self, Tasks.self])
                 .environment(settingsManger)
         }
     }
