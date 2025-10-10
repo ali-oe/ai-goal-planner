@@ -16,17 +16,33 @@ struct GoalsView: View {
     @State private var showAddGoalSheet = false
     @State private var newGoal = Goal(name: "")
     @State private var trigger = 0
+    @State private var showingSettings = false
+    @Environment(SettingsManager.self) private var settings
+
     
     var body: some View {
         NavigationStack {
             ZStack {
                 List {
                     ForEach(goals) { goal in
-                        NavigationLink(destination: GoalDetailView(goal: goal)) {
-                            GoalListCell(goal: goal, onCompleted: {
-                                trigger += 1
-                            })
+                        if !settings.showDone {
+                            if !goal.isCompleted {
+                                NavigationLink(destination: GoalDetailView(goal: goal)) {
+                                    GoalListCell(goal: goal, onCompleted: {
+                                        trigger += 1
+                                    })
+                                }
+                            }
+                        } else {
+                            NavigationLink(destination: GoalDetailView(goal: goal)) {
+                                GoalListCell(goal: goal, onCompleted: {
+                                    trigger += 1
+                                })
+                            }
                         }
+                        
+                        
+                        
                     }
                     .onDelete { offsets in
                         for offset in offsets {
@@ -46,11 +62,19 @@ struct GoalsView: View {
                 }
                 
                 ToolbarItem(placement: .topBarLeading) {
-                    EditButton()
+                    Button {
+                        showingSettings = true
+                    } label: {
+                        Label("Settings", systemImage: "gear")
+                    }
                 }
+
             }
             .sheet(isPresented: $showAddGoalSheet) {
                 AddGoalView(goal: newGoal)
+            }
+            .sheet(isPresented: $showingSettings) {
+                SettingsManagerView(settingsManager: settings)
             }
             .confettiCannon(trigger: $trigger)
         }
@@ -60,4 +84,5 @@ struct GoalsView: View {
 #Preview {
     GoalsView()
         .modelContainer(SampleData.shared.modelContainer)
+        .environment(SettingsManager())
 }
