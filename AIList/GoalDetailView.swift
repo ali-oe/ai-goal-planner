@@ -40,6 +40,7 @@ struct GoalDetailView: View {
                         EditButton()
                     }
                 }
+                
                 .sheet(item: $newTask) { task in
                     NavigationStack {
                         TaskDetail(task: task)
