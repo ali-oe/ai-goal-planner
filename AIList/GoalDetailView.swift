@@ -53,7 +53,7 @@ struct GoalDetailView: View {
                             // Beispiel: async Netzwerk-Methode aufrufen
                             let generated = try await network.createList(goal: goal) // [Task]
 
-                            // In SwiftData speichern & ans Goal hängen (super simpel)
+                            // In SwiftData speichern & ans Goal hängen
                             for t in generated {
                                 context.insert(t)
                                 goal.tasks.append(t)

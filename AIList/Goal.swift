@@ -23,10 +23,10 @@ class Goal {
     
     static let sampleData = [
         Goal(name: "1.0 in Operations Research"),
-        Goal(name: "Goal 2"),
-        Goal(name: "Goal 3"),
-        Goal(name: "Goal 4"),
-        Goal(name: "Goal 5"),
+        Goal(name: "Marathon laufen"),
+        Goal(name: "Batzmann besteigen"),
+        Goal(name: "100kg Bankdrücken"),
+        Goal(name: "Gesünder leben"),
     ]
     
     private func addTask(task: Tasks) {
