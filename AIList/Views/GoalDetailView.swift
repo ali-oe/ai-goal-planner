@@ -16,8 +16,8 @@ struct GoalDetailView: View {
     @Environment(Network.self) private var network
     @State private var newTask: Tasks?
     @State private var trigger: Int = 0
-    @State private var showSinnlosAlert: Bool = false
-    @State private var showAPIKeyAlert: Bool = false
+    @State private var showAlert: Bool = false
+    @State private var errorMessage = ""
     @Environment(\.logger) private var logger
 
     var body: some View {
@@ -60,20 +60,23 @@ struct GoalDetailView: View {
                     Task {
                         if network.apiKey.isEmpty {
                             logger.error("API Key fehlt – Tasks werden nicht generiert")
-                            showAPIKeyAlert = true
+                            errorMessage = "API Key fehlt"
+                            showAlert = true
                             return
                         }
                         do {
                             let generated = try await network.createList(goal: goal)
                             // Check for “sinnlos” case
                             if generated.first?.name == "sinnlos" {
-                                showSinnlosAlert = true
+                                errorMessage = "Goal ist nicht sinnvoll"
+                                showAlert = true
                                 return
                             }
                             appendGenerated(generated)
                         } catch {
                             // Wenn der Fehler dem "sinnlos"-Fall entspricht, zeige den Alert.
-                            showSinnlosAlert = true
+                            showAlert = true
+                            errorMessage = "Netzwerk Fehler"
                             print("Network error:", error)
                         }
                     }
@@ -84,10 +87,7 @@ struct GoalDetailView: View {
                 .buttonStyle(.borderedProminent)
                 .padding()
                 // Alert for meaningless goal
-                .alert("Goal ist nicht sinnvoll", isPresented: $showSinnlosAlert) {
-                    Button("OK", role: .cancel) {}
-                }
-                .alert("API-Key fehlt", isPresented: $showAPIKeyAlert) {
+                .alert(errorMessage, isPresented: $showAlert) {
                     Button("OK", role: .cancel) {}
                 }
             }
