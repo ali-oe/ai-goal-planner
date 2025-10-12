@@ -31,7 +31,6 @@ import Observation
         request.addValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
 
         // define body
-        //TODO: maybe Fehler hier wegen {}
         let body: [String: Any] = [
             "model": model,
             "messages": [
@@ -93,9 +92,9 @@ import Observation
 
         let output: String = try await sendMessage(text: prompt)
         let sep_output = output
-            .components(separatedBy: ",")              // Trenne an jedem Komma
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) } // Entferne Leerzeichen
-            .filter { !$0.isEmpty }                    // Entferne leere Einträge
+            .components(separatedBy: ",")              // Separate at each comma
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) } // Remove spaces
+            .filter { !$0.isEmpty }                    // Remove empty
 
         var list: [Tasks] = []
         

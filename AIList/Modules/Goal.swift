@@ -32,7 +32,4 @@ class Goal {
     private func addTask(task: Tasks) {
         self.tasks.append(task)
     }
-    private func addTasks(tasks: [Tasks]) {
-        self.tasks.append(contentsOf: tasks)
-    }
 }

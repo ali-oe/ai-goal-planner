@@ -17,47 +17,54 @@ struct GoalDetailView: View {
     @State private var newTask: Tasks?
     @State private var trigger: Int = 0
     @State private var showSinnlosAlert: Bool = false
+    @Environment(\.logger) private var logger
     
     var body: some View {
         NavigationStack {
             VStack {
+                // Display all tasks belonging to the goal
                 List {
                     ForEach(goal.tasks) { task in
                         TaskListCell(task: task, onCompleted: {
                             trigger += 1
                         })
                     }
+                    // Delete Goals
                     .onDelete { offsets in
                         for offset in offsets {
+                            logger.info("Task \(goal.tasks[offset].name) deleted")
                             context.delete(goal.tasks[offset])
                         }
                     }
                 }
                 .toolbar {
+                    // Add Task Button
                     ToolbarItem {
                         Button("Add task", systemImage: "plus", action: addTask)
                     }
+                    // Edit Button
                     ToolbarItem(placement: .topBarLeading) {
                         EditButton()
                     }
                 }
-                
+                // Show View when adding new task
                 .sheet(item: $newTask) { task in
                     NavigationStack {
                         TaskDetail(task: task)
                     }
                 }
                 .confettiCannon(trigger: $trigger)
+                // AI createTasks Button
                 Button {
                     Task {
                         do {
                             let generated = try await network.createList(goal: goal)
-                            // Prüfe auf "sinnlos"-Fall.
+                            // Check for “sinnlos” case
                             if generated.first?.name == "sinnlos" {
                                 showSinnlosAlert = true
                                 return
                             }
-                            // Normale Verarbeitung: In SwiftData speichern & ans Goal hängen
+                            // Save to SwiftData and attach to goal
                             for t in generated {
                                 context.insert(t)
                                 goal.tasks.append(t)
@@ -74,6 +81,7 @@ struct GoalDetailView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .padding()
+                // Alert for meaningless goal
                 .alert("Goal ist nicht sinnvoll", isPresented: $showSinnlosAlert) {
                     Button("OK", role: .cancel) {}
                 }
@@ -82,11 +90,13 @@ struct GoalDetailView: View {
         .navigationTitle(Text(goal.name))
     }
     
+    // Adding Task to SwiftData and creating relationship
     private func addTask() {
         let newTask = Tasks(name: "", isCompleted: false, priority: 0, goal: goal)
         context.insert(newTask)
         self.newTask = newTask
         goal.tasks.append(newTask)
+        logger.info("Task \(newTask.name) added to goal \(goal.name)")
     }
 }
 
