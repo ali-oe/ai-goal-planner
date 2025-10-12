@@ -7,11 +7,30 @@
 
 import SwiftUI
 import Observation
+import os
+
+private struct LoggerEnvironmentKey: EnvironmentKey {
+    static let defaultValue = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "de.tum.cit.ase.ios25.AIList",
+        category: "default"
+    )
+}
+
+extension EnvironmentValues {
+    var logger: Logger {
+        get { self[LoggerEnvironmentKey.self] }
+        set { self[LoggerEnvironmentKey.self] = newValue }
+    }
+}
 
 @main
 struct AIListApp: App {
-    let settingsManager = SettingsManager()
-    @State private var network = Network(apiKey: "REDACTED")
+    private let settingsManager = SettingsManager()
+    private let appLogger = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "de.tum.cit.ase.ios25.AIList",
+        category: "main"
+    )
+    @State private var network = Network(apiKey: "")
     
     var body: some Scene {
         WindowGroup {
@@ -19,6 +38,7 @@ struct AIListApp: App {
                 .modelContainer(for: [Goal.self, Tasks.self])
                 .environment(settingsManager)
                 .environment(network)
+                .environment(\.logger, appLogger)
         }
     }
 }
