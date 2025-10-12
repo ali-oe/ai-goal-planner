@@ -18,6 +18,7 @@ struct GoalDetailView: View {
     @State private var trigger: Int = 0
     @State private var showAlert: Bool = false
     @State private var errorMessage = ""
+    @State private var isLoading = false
     @Environment(\.logger) private var logger
 
     var body: some View {
@@ -57,29 +58,7 @@ struct GoalDetailView: View {
                 .confettiCannon(trigger: $trigger)
                 // AI createTasks Button
                 Button {
-                    Task {
-                        if network.apiKey.isEmpty {
-                            logger.error("API Key fehlt – Tasks werden nicht generiert")
-                            errorMessage = "API Key fehlt"
-                            showAlert = true
-                            return
-                        }
-                        do {
-                            let generated = try await network.createList(goal: goal)
-                            // Check for “sinnlos” case
-                            if generated.first?.name == "sinnlos" {
-                                errorMessage = "Goal ist nicht sinnvoll"
-                                showAlert = true
-                                return
-                            }
-                            appendGenerated(generated)
-                        } catch {
-                            // Wenn der Fehler dem "sinnlos"-Fall entspricht, zeige den Alert.
-                            showAlert = true
-                            errorMessage = "Netzwerk Fehler"
-                            print("Network error:", error)
-                        }
-                    }
+                    Task { await createTasksTapped() }
                 } label: {
                     Label("Tasks kreieren", systemImage: "sparkles")
                         .frame(maxWidth: .infinity)
@@ -91,6 +70,7 @@ struct GoalDetailView: View {
                     Button("OK", role: .cancel) {}
                 }
             }
+            .overlay { loadingOverlay }
         }
         .navigationTitle(Text(goal.name))
     }
@@ -108,6 +88,48 @@ struct GoalDetailView: View {
         for t in generated {
             context.insert(t)
             goal.tasks.append(t)
+        }
+    }
+    
+    @MainActor
+    private func createTasksTapped() async {
+        isLoading = true
+        if network.apiKey.isEmpty {
+            logger.error("API Key fehlt – Tasks werden nicht generiert")
+            errorMessage = "API Key fehlt"
+            showAlert = true
+            isLoading = false
+            return
+        }
+        do {
+            let generated = try await network.createList(goal: goal)
+            if generated.first?.name == "sinnlos" {
+                errorMessage = "Goal ist nicht sinnvoll"
+                showAlert = true
+                isLoading = false
+                return
+            }
+            appendGenerated(generated)
+            isLoading = false
+        } catch {
+            showAlert = true
+            errorMessage = "Netzwerk Fehler"
+            print("Network error:", error)
+            isLoading = false
+        }
+    }
+    
+    @ViewBuilder
+    private var loadingOverlay: some View {
+        if isLoading {
+            ZStack {
+                VStack {
+                    ProgressView("Wird erstellt…")
+                        .progressViewStyle(.circular)
+                    Text("Bitte warten")
+                }
+                .padding()
+            }
         }
     }
 }
