@@ -88,8 +88,21 @@ Besides from that, I want to be able to ask my application questions about my to
 
 *TODO: For each required quality attribute or constraint (e.g., HIG usability, dark mode, responsiveness, persistence, logging, error handling, responsible AI usage), add a short subsection that summarizes your solution, links to supporting evidence (file, screenshot, test, or slide), and notes any follow-up work. When documenting responsible AI usage, summarize prompts you ran, how you reviewed/adapted the output, and the guardrails (manual testing, peer review, etc.) you applied.*
 
-* **Responsible AI usage:** *TODO — add this once you document your AI-supported work (prompt highlights, review steps, guardrails, evidence links).*
-* **Other attributes / constraints:** *TODO — add concise subheadings with one-paragraph summaries and supporting links or screenshots.*
+
+Responsible AI usage: I used AI to explain me Swift Features that I was not aware of (![ChatGPT Beispiel 1](Chat1.png)). Furthermore I used AI to discuss my further steps and which steps make sense in regard of my goals (![ChatGPT Beispiel 2](Chat2.png)). Apart from that I used AI to explain why my code did not work and explain my mistake so that I can avoid doing them in the future ((![ChatGPT Beispiel 3](Chat3.png)))
+
+HIG usability: I used Standard SwiftUI patterns like NavigationStack, List, Form and clear toolbar actions (plus/gear) and SF Symbols for affordance. Evidence: GoalsView or basically an other view
+
+Dark Mode: My app was compatible with Dark Mode from the set go ![App in Darkmode](DarkMode.png)
+
+Responsiveness: My app uses async/wait (Network.swift) to perform the API Requests. Furthermore the UI responds to changes in variables because of @State or @Observable (e.g. SettingsManager)
+
+Persistence: I used SwiftData to persist my data by using Environment Injections like @Environment(\.modelContext). Furthermore I created relationships between my classes so that everything stays connected (f.e. Task - Goal)
+
+Logging: I used Option 2 to create a Logger via environment injection. I logged specific actions like clicking on a button etc. in the different views (f.e. in GoalsView)
+
+Error handling: I used Swift functionalities like guard to ensure the correctness of my code. So in case an error happens guard ensures that a message is communicated and the process is shut down
+
 
 #### Glossary (Abbott’s Technique)
 

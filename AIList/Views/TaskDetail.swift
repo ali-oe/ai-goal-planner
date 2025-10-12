@@ -11,13 +11,17 @@ struct TaskDetail: View {
     @Bindable var task: Tasks
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    @Environment(\.logger) private var logger
+
     var body: some View {
+        // Form for adding new task
         Form {
             TextField("Task", text: $task.name)
                 .autocorrectionDisabled()
         }
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
+                // Cancellation Button when creating task
                 Button("Abbrechen") {
                     guard let goal = task.goal else {
                         return
@@ -27,12 +31,14 @@ struct TaskDetail: View {
                         goal.tasks.remove(at: index)
                     }
                     context.delete(task)
-                    
+                    logger.info("Cancelled adding new Task")
                     dismiss()
                 }
             }
+            // Confirm Button
             ToolbarItem(placement: .confirmationAction) {
                 Button("Fertig") {
+                    logger.info("Confirmed new Task")
                     dismiss()
                 }
             }

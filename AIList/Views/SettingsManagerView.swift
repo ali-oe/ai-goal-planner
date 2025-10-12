@@ -1,11 +1,11 @@
-import Foundation
-import SwiftUI
-import Observation
+//
+//  SettingsManagerView.swift
+//  AIList
+//
+//  Created by Ali Ötgün on 12.10.25.
+//
 
-@Observable
-class SettingsManager {
-    var showDone = true
-}
+import SwiftUI
 
 struct SettingsManagerView: View {
     @Environment(\.dismiss) private var dismiss

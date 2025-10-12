@@ -10,13 +10,16 @@ import SwiftUI
 struct GoalListCell: View {
     @Bindable var goal: Goal
     var onCompleted: (() -> Void)?
+    @Environment(\.logger) private var logger
 
     var body: some View {
         HStack {
+            // Toggle animation for Checkbox
             Button {
                 withAnimation {
                     let was = goal.isCompleted
                     goal.isCompleted.toggle()
+                    logger.info("Checkbox for goal \(goal.name) toggled")
                     if !was && goal.isCompleted { onCompleted?() }
                 }
             } label: {
