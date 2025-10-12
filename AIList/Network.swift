@@ -22,8 +22,7 @@ struct Network {
         // Combine baseURL with endpoint
         guard let url = URL(string: baseURL + chatEndpoint) else {
             throw URLError(.badURL)
-        } 
-
+        }
         // Configure the request
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
