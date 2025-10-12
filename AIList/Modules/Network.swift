@@ -8,7 +8,8 @@
 import Foundation
 import Observation
 
-@Observable final class Network {
+@Observable
+class Network {
     private let baseURL: String = "https://gpu.aet.cit.tum.de"
     private let chatEndpoint: String = "/api/v1/chat/completions"
     private let model: String = "llama3.3:latest"
