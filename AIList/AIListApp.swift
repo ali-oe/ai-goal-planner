@@ -30,7 +30,7 @@ struct AIListApp: App {
         subsystem: Bundle.main.bundleIdentifier ?? "de.tum.cit.ase.ios25.AIList",
         category: "main"
     )
-    @State private var network = Network(apiKey: "")
+    @State private var network = Network(apiKey: "REDACTED")
     
     var body: some Scene {
         WindowGroup {

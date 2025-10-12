@@ -13,7 +13,7 @@ class Network {
     private let baseURL: String = "https://gpu.aet.cit.tum.de"
     private let chatEndpoint: String = "/api/v1/chat/completions"
     private let model: String = "llama3.3:latest"
-    private let apiKey: String
+    let apiKey: String
     private let session = URLSession.shared
 
     init(apiKey: String) {
@@ -84,7 +84,7 @@ class Network {
 
         Beispiel 1:
         Ziel: Gesünder leben
-        Antwort: Täglich 10 Minuten meditieren, 3 Liter Wasser trinken, 8 Stunden schlafen, 30 Minuten spazieren gehen
+        Antwort: Täglich 10 Minuten meditieren, 3 Liter Wasser trinken, 8 Stunden schlafen
         Beispiel 2:
         Ziel: asdfask
         Antwort: sinnlos

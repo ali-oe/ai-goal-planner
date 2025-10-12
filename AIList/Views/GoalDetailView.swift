@@ -17,8 +17,9 @@ struct GoalDetailView: View {
     @State private var newTask: Tasks?
     @State private var trigger: Int = 0
     @State private var showSinnlosAlert: Bool = false
+    @State private var showAPIKeyAlert: Bool = false
     @Environment(\.logger) private var logger
-    
+
     var body: some View {
         NavigationStack {
             VStack {
@@ -57,6 +58,11 @@ struct GoalDetailView: View {
                 // AI createTasks Button
                 Button {
                     Task {
+                        if network.apiKey.isEmpty {
+                            logger.error("API Key fehlt – Tasks werden nicht generiert")
+                            showAPIKeyAlert = true
+                            return
+                        }
                         do {
                             let generated = try await network.createList(goal: goal)
                             // Check for “sinnlos” case
@@ -64,11 +70,7 @@ struct GoalDetailView: View {
                                 showSinnlosAlert = true
                                 return
                             }
-                            // Save to SwiftData and attach to goal
-                            for t in generated {
-                                context.insert(t)
-                                goal.tasks.append(t)
-                            }
+                            appendGenerated(generated)
                         } catch {
                             // Wenn der Fehler dem "sinnlos"-Fall entspricht, zeige den Alert.
                             showSinnlosAlert = true
@@ -85,6 +87,9 @@ struct GoalDetailView: View {
                 .alert("Goal ist nicht sinnvoll", isPresented: $showSinnlosAlert) {
                     Button("OK", role: .cancel) {}
                 }
+                .alert("API-Key fehlt", isPresented: $showAPIKeyAlert) {
+                    Button("OK", role: .cancel) {}
+                }
             }
         }
         .navigationTitle(Text(goal.name))
@@ -97,6 +102,13 @@ struct GoalDetailView: View {
         self.newTask = newTask
         goal.tasks.append(newTask)
         logger.info("Task \(newTask.name) added to goal \(goal.name)")
+    }
+    private func appendGenerated(_ generated: [Tasks]) {
+        // Save to SwiftData and attach to goal
+        for t in generated {
+            context.insert(t)
+            goal.tasks.append(t)
+        }
     }
 }
 
