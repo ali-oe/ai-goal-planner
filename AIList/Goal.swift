@@ -13,8 +13,8 @@ class Goal {
     var name: String
     var isCompleted: Bool = false
     
-    @Relationship(deleteRule: .cascade, inverse: \Task.goal)
-    var tasks: [Task]
+    @Relationship(deleteRule: .cascade, inverse: \Tasks.goal)
+    var tasks: [Tasks]
     
     init(name: String) {
         self.name = name
@@ -22,17 +22,17 @@ class Goal {
     }
     
     static let sampleData = [
-        Goal(name: "Goal 1"),
-        Goal(name: "Goal 2"),
-        Goal(name: "Goal 3"),
-        Goal(name: "Goal 4"),
-        Goal(name: "Goal 5"),
+        Goal(name: "1.0 in Operations Research"),
+        Goal(name: "Berg besteigen"),
+        Goal(name: "100kg Bankdrücken"),
+        Goal(name: "App fertigstellen"),
+        Goal(name: "Marathon laufen"),
     ]
     
-    private func addTask(task: Task) {
+    private func addTask(task: Tasks) {
         self.tasks.append(task)
     }
-    private func addTasks(tasks: [Task]) {
+    private func addTasks(tasks: [Tasks]) {
         self.tasks.append(contentsOf: tasks)
     }
 }

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct GoalListRow: View {
+struct GoalListCell: View {
     @Bindable var goal: Goal
     var onCompleted: (() -> Void)?
 
@@ -32,5 +32,5 @@ struct GoalListRow: View {
 }
 
 #Preview {
-    GoalListRow(goal: SampleData.shared.goal)
+    GoalListCell(goal: SampleData.shared.goal)
 }
