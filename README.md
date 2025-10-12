@@ -91,7 +91,7 @@ Besides from that, I want to be able to ask my application questions about my to
 
 Responsible AI usage: I used AI to explain me Swift Features that I was not aware of (![ChatGPT Beispiel 1](Chat1.png)). Furthermore I used AI to discuss my further steps and which steps make sense in regard of my goals (![ChatGPT Beispiel 2](Chat2.png)). Apart from that I used AI to explain why my code did not work and explain my mistake so that I can avoid doing them in the future ((![ChatGPT Beispiel 3](Chat3.png)))
 
-HIG usability: I used Standard SwiftUI patterns like NavigationStack, List, Form and clear toolbar actions (plus/gear) and SF Symbols for affordance. Evidence: GoalsView or basically an other view
+HIG usability: I ensured that my layout fits the screen of the device (as you can see if you start the app). The Hit Targets are also fulfilled as my controls are far apart from each other so that they can be taped with a finger (f.e. GoalsView, addButton and settingsButton)
 
 Dark Mode: My app was compatible with Dark Mode from the set go ![App in Darkmode](DarkMode.png)
 
