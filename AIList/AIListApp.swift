@@ -11,12 +11,14 @@ import Observation
 @main
 struct AIListApp: App {
     let settingsManager = SettingsManager()
+    @State private var network = Network(apiKey: "REDACTED")
     
     var body: some Scene {
         WindowGroup {
             GoalsView()
                 .modelContainer(for: [Goal.self, Tasks.self])
                 .environment(settingsManager)
+                .environment(network)
         }
     }
 }
