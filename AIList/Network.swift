@@ -6,24 +6,24 @@
 //
 
 import Foundation
+import Observation
 
-enum Secret {
-    static let apiKey: String = ""
-}
-
-struct Network {
+@Observable final class Network {
     private let baseURL: String = "https://gpu.aet.cit.tum.de"
     private let chatEndpoint: String = "/api/v1/chat/completions"
     private let model: String = "llama3.3:latest"
-    private let apiKey: String = Secret.apiKey
+    private let apiKey: String
     private let session = URLSession.shared
+
+    init(apiKey: String) {
+        self.apiKey = apiKey
+    }
 
     func sendMessage(text: String) async throws -> String {
         // Combine baseURL with endpoint
         guard let url = URL(string: baseURL + chatEndpoint) else {
             throw URLError(.badURL)
         }
-
         // Configure the request
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -73,17 +73,22 @@ struct Network {
     
     func createList(goal: Goal) async throws -> [Tasks] {
         let prompt = """
-        Erstelle eine Liste von 3 konkreten To-Do-Aufgaben, um das Ziel zu erreichen: "\(goal)".
+        Erstelle eine Liste von 3 konkreten To-Do-Aufgaben, um das Ziel zu erreichen: "\(goal.name)".
 
         🔹 Die Aufgaben sollen **einfach und umsetzbar** sein.
         🔹 Die Aufgaben sollen **maximal 35 Zeichen** sein.
         🔹 Verwende **keine Aufzählungszeichen** oder Nummerierungen.
         🔹 Trenne die Aufgaben **nur durch Kommas**.
         🔹 Gib **nur die Aufgaben selbst** zurück, kein erklärender Text.
+        🔹 Wenn das Ziel keinen Sinn macht, schreib dann nur  **"sinnlos"** zurück, sonst nichts.
 
-        Beispiel:
+        Beispiel 1:
         Ziel: Gesünder leben
         Antwort: Täglich 10 Minuten meditieren, 3 Liter Wasser trinken, 8 Stunden schlafen, 30 Minuten spazieren gehen
+        Beispiel 2:
+        Ziel: asdfask
+        Antwort: sinnlos
+        
         """
 
         let output: String = try await sendMessage(text: prompt)

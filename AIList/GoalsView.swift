@@ -11,7 +11,7 @@ import ConfettiSwiftUI
 
 struct GoalsView: View {
     @State private var motivation: Int = 1
-    @Query(sort: \Goal.name) private var goals: [Goal]
+    @Query private var goals: [Goal]
     @Environment(\.modelContext) private var context
     @State private var showAddGoalSheet = false
     @State private var newGoal = Goal(name: "")

@@ -13,9 +13,10 @@ import ConfettiSwiftUI
 struct GoalDetailView: View {
     @Bindable var goal: Goal
     @Environment(\.modelContext) private var context
+    @Environment(Network.self) private var network
     @State private var newTask: Tasks?
     @State private var trigger: Int = 0
-    private let network = Network()
+    @State private var showSinnlosAlert: Bool = false
     
     var body: some View {
         NavigationStack {
@@ -50,15 +51,20 @@ struct GoalDetailView: View {
                 Button {
                     Task {
                         do {
-                            // Beispiel: async Netzwerk-Methode aufrufen
-                            let generated = try await network.createList(goal: goal) // [Task]
-
-                            // In SwiftData speichern & ans Goal hängen
+                            let generated = try await network.createList(goal: goal)
+                            // Prüfe auf "sinnlos"-Fall.
+                            if generated.first?.name == "sinnlos" {
+                                showSinnlosAlert = true
+                                return
+                            }
+                            // Normale Verarbeitung: In SwiftData speichern & ans Goal hängen
                             for t in generated {
                                 context.insert(t)
                                 goal.tasks.append(t)
                             }
                         } catch {
+                            // Wenn der Fehler dem "sinnlos"-Fall entspricht, zeige den Alert.
+                            showSinnlosAlert = true
                             print("Network error:", error)
                         }
                     }
@@ -68,12 +74,14 @@ struct GoalDetailView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .padding()
+                .alert("Goal ist nicht sinnvoll", isPresented: $showSinnlosAlert) {
+                    Button("OK", role: .cancel) {}
+                }
             }
         }
         .navigationTitle(Text(goal.name))
     }
     
-    //TODO: priority have to be adjusted
     private func addTask() {
         let newTask = Tasks(name: "", isCompleted: false, priority: 0, goal: goal)
         context.insert(newTask)
@@ -84,7 +92,7 @@ struct GoalDetailView: View {
 
 #Preview {
     NavigationStack {
-        GoalDetailView(goal: SampleData.shared.goal)
+        GoalDetailView(goal: Goal.sampleData[2])
             .modelContainer(SampleData.shared.modelContainer)
     }
 }
