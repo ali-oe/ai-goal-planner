@@ -84,7 +84,7 @@ struct GoalDetailView: View {
 
 #Preview {
     NavigationStack {
-        GoalDetailView(goal: SampleData.shared.goal)
+        GoalDetailView(goal: Goal.sampleData[2])
             .modelContainer(SampleData.shared.modelContainer)
     }
 }

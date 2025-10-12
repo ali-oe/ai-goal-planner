@@ -22,7 +22,7 @@ struct Network {
         // Combine baseURL with endpoint
         guard let url = URL(string: baseURL + chatEndpoint) else {
             throw URLError(.badURL)
-        }
+        } 
 
         // Configure the request
         var request = URLRequest(url: url)
@@ -73,7 +73,7 @@ struct Network {
     
     func createList(goal: Goal) async throws -> [Tasks] {
         let prompt = """
-        Erstelle eine Liste von 3 konkreten To-Do-Aufgaben, um das Ziel zu erreichen: "\(goal)".
+        Erstelle eine Liste von 3 konkreten To-Do-Aufgaben, um das Ziel zu erreichen: "\(goal.name)".
 
         🔹 Die Aufgaben sollen **einfach und umsetzbar** sein.
         🔹 Die Aufgaben sollen **maximal 35 Zeichen** sein.

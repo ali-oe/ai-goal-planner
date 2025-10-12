@@ -10,13 +10,13 @@ import Observation
 
 @main
 struct AIListApp: App {
-    let settingsManger = SettingsManager()
+    let settingsManager = SettingsManager()
     
     var body: some Scene {
         WindowGroup {
             GoalsView()
                 .modelContainer(for: [Goal.self, Tasks.self])
-                .environment(settingsManger)
+                .environment(settingsManager)
         }
     }
 }
