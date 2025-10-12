@@ -23,7 +23,7 @@ class Network {
     func sendMessage(text: String) async throws -> String {
         // Combine baseURL with endpoint
         guard let url = URL(string: baseURL + chatEndpoint) else {
-            throw URLError(.badURL)
+            throw NetworkError.badURL
         }
         // Configure the request
         var request = URLRequest(url: url)
@@ -41,34 +41,47 @@ class Network {
         ]
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
-        
-        let (data, response) = try await session.data(for: request)
+        do {
+            let (data, response) = try await session.data(for: request)
 
-        guard let http = response as? HTTPURLResponse else {
-            throw URLError(.badServerResponse)
+            guard let http = response as? HTTPURLResponse else {
+                throw NetworkError.badServerResponse
+            }
+
+            guard (200..<300).contains(http.statusCode) else {
+                let errorText = String(data: data, encoding: .utf8) ?? ""
+                throw NetworkError.httpError(http.statusCode, String(errorText.prefix(200)))
+            }
+
+            // decode Response
+            struct APIResponse: Decodable {
+                let choices: [APIResponseChoice]
+            }
+
+            struct APIResponseChoice: Decodable {
+                let message: APIResponseMessage
+            }
+
+            struct APIResponseMessage: Decodable {
+                let content: String
+            }
+
+            let decoded: APIResponse
+            do {
+                decoded = try JSONDecoder().decode(APIResponse.self, from: data)
+            } catch {
+                throw NetworkError.decodingError(error)
+            }
+            
+            if let content = decoded.choices.first?.message.content.trimmingCharacters(in: .whitespacesAndNewlines),
+               !content.isEmpty {
+                return content
+            } else {
+                throw NetworkError.badServerResponse
+            }
+        } catch {
+            throw NetworkError.unknown(error)
         }
-
-        guard (200..<300).contains(http.statusCode) else {
-            let errorText = String(data: data, encoding: .utf8) ?? ""
-            throw NSError(domain: "LLM", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "HTTP \(http.statusCode): \(errorText.prefix(200))"])
-        }
-
-        // decode Response
-        struct APIResponse: Decodable {
-            let choices: [APIResponseChoice]
-        }
-
-        struct APIResponseChoice: Decodable {
-            let message: APIResponseMessage
-        }
-
-        struct APIResponseMessage: Decodable {
-            let content: String
-        }
-
-
-        let decoded = try JSONDecoder().decode(APIResponse.self, from: data)
-        return decoded.choices.first?.message.content ?? "Keine Antwort erhalten."
     }
     
     func createList(goal: Goal) async throws -> [Tasks] {
@@ -92,10 +105,19 @@ class Network {
         """
 
         let output: String = try await sendMessage(text: prompt)
-        let sep_output = output
+        let trimmed = output.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.lowercased() == "sinnlos" {
+            throw NetworkError.httpError(422, "sinnlos")
+        }
+        
+        let sep_output = trimmed
             .components(separatedBy: ",")              // Separate at each comma
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) } // Remove spaces
             .filter { !$0.isEmpty }                    // Remove empty
+        
+        guard !sep_output.isEmpty else {
+            throw NetworkError.badServerResponse
+        }
 
         var list: [Tasks] = []
         
@@ -105,4 +127,29 @@ class Network {
         
         return list
     }
+}
+
+enum NetworkError: LocalizedError {
+    case badURL
+    case badServerResponse
+    case httpError(Int, String)
+    case decodingError(Error)
+    case unknown(Error)
+
+    var userMessage: String {
+        switch self {
+        case .badURL:
+            return "Die URL ist ungültig."
+        case .badServerResponse:
+            return "Ungültige Serverantwort erhalten."
+        case let .httpError(statusCode, message):
+            return "HTTP Fehler \(statusCode): \(message)"
+        case .decodingError:
+            return "Fehler beim Verarbeiten der Antwort."
+        case .unknown:
+            return "Unbekannter Fehler ist aufgetreten."
+        }
+    }
+
+    var errorDescription: String? { userMessage }
 }
