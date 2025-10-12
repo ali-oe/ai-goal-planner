@@ -1,10 +1,3 @@
-//
-//  AddGoalView.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 08.10.25.
-//
-
 import SwiftUI
 import SwiftData
 
@@ -17,7 +10,7 @@ struct AddGoalView: View {
 
     var body: some View {
         NavigationStack {
-            // Form um neues Ziel einzugeben
+            /// Form to add new Goal
             Form {
                 Section("Neues Ziel") {
                     TextField("z. B. Marathon laufen", text: $text)
@@ -26,14 +19,14 @@ struct AddGoalView: View {
             }
             .navigationTitle("Ziel hinzufügen")
             .toolbar {
-                // Cancel Button
+                /// Cancel Button for adding Goal View
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Abbrechen") {
                         logger.info("Adding goal \(text) cancelled")
                         dismiss()
                     }
                 }
-                // Confirm Button
+                /// Confirm Button to add Goal
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Hinzufügen") {
                         context.insert(Goal(name: text))

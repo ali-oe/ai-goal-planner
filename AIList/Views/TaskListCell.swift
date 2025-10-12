@@ -1,10 +1,3 @@
-//
-//  TaskListRow.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 09.10.25.
-//
-
 import SwiftUI
 
 struct TaskListCell: View {
@@ -14,7 +7,7 @@ struct TaskListCell: View {
 
     var body: some View {
         HStack {
-            // Toggle animation for Checkbox
+            /// Toggle animation for Checkbox
             Button {
                 withAnimation {
                     let was = task.isCompleted

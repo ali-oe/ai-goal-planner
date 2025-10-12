@@ -1,10 +1,3 @@
-//
-//  TaskDetail.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 09.10.25.
-//
-
 import SwiftUI
 
 struct TaskDetail: View {
@@ -14,14 +7,14 @@ struct TaskDetail: View {
     @Environment(\.logger) private var logger
 
     var body: some View {
-        // Form for adding new task
+        /// Form for adding new task
         Form {
             TextField("Task", text: $task.name)
                 .autocorrectionDisabled()
         }
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                // Cancellation Button when creating task
+                /// Cancellation Button when creating task
                 Button("Abbrechen") {
                     guard let goal = task.goal else {
                         return
@@ -35,7 +28,7 @@ struct TaskDetail: View {
                     dismiss()
                 }
             }
-            // Confirm Button
+            /// Confirm Button
             ToolbarItem(placement: .confirmationAction) {
                 Button("Fertig") {
                     logger.info("Confirmed new Task")

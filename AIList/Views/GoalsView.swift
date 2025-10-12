@@ -1,10 +1,3 @@
-//
-//  GoalsView.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 07.10.25.
-//
-
 import SwiftUI
 import SwiftData
 import ConfettiSwiftUI
@@ -23,14 +16,14 @@ struct GoalsView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                // Display current goals
+                /// Display current goals
                 List {
                     ForEach(goals) { goal in
-                        // Differentiate view between "Showing done goals" and "Hiding done goals"
+                        /// Differentiate view between "Showing done goals" and "Hiding done goals"
                         if !settings.showDone {
                             if !goal.isCompleted {
-                                // When taping on Goal -> GoalDetailView
-                                // Otherwise normal Goal displayed via GoalListCell with Call-back Function for Confetti Animation
+                                /// When taping on Goal -> GoalDetailView
+                                /// Otherwise normal Goal displayed via GoalListCell with Call-back Function for Confetti Animation
                                 NavigationLink(destination: GoalDetailView(goal: goal)) {
                                     GoalListCell(goal: goal, onCompleted: {
                                         trigger += 1
@@ -45,7 +38,7 @@ struct GoalsView: View {
                             }
                         }
                     }
-                    // Option to delete Goal
+                    /// Option to delete Goal
                     .onDelete { offsets in
                         for offset in offsets {
                             context.delete(goals[offset])
@@ -55,7 +48,7 @@ struct GoalsView: View {
             }
             .navigationTitle("Persönlichen Ziele")
             .toolbar {
-                // Adding new Goal
+                /// Adding new Goal
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showAddGoalSheet = true
@@ -64,7 +57,7 @@ struct GoalsView: View {
                         Image(systemName: "plus")
                     }
                 }
-                // Clicking on Settings for "Display done goals or not" Option
+                /// Clicking on Settings for "Display done goals or not" Option
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
                         showingSettings = true
@@ -74,7 +67,7 @@ struct GoalsView: View {
                     }
                 }
             }
-            // Display Different Views whenever the Buttons are clicked
+            /// Display Different Views whenever the Buttons are clicked
             .sheet(isPresented: $showAddGoalSheet) {
                 AddGoalView(goal: newGoal)
             }
