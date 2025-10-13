@@ -8,7 +8,7 @@ struct TaskListCell: View {
     var body: some View {
         HStack {
             /// Toggle animation for Checkbox
-            Button(action: onToggle){
+            Button(action: onToggle) {
                 Image(systemName: isCompleted ? "checkmark.circle.fill" : "circle")
             }
             .buttonStyle(.plain)
