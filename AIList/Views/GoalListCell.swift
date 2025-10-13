@@ -2,27 +2,21 @@ import SwiftUI
 
 struct GoalListCell: View {
     var goal: Goal
-
+    let isCompleted: Bool
+    let onToggle: () -> Void
 
     var body: some View {
         HStack {
             /// Toggle animation for Checkbox
-            Button {
-                withAnimation {
-                    goal.isCompleted.toggle()
-                }
-            } label: {
-                Image(systemName: goal.isCompleted ? "checkmark.circle.fill" : "circle")
-                    .imageScale(.large)
+            Button(action: onToggle) {
+                Image(systemName: isCompleted ? "checkmark.circle.fill" : "circle")
             }
             .buttonStyle(.plain)
-
-            
             Text(goal.name.isEmpty ? "Neues Ziel" : goal.name)
         }
     }
 }
 
 #Preview {
-    GoalListCell(goal: SampleData.shared.goal)
+    GoalListCell(goal: SampleData.shared.goal, isCompleted: SampleData.shared.goal.isCompleted, onToggle: {})
 }

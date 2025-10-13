@@ -2,8 +2,8 @@ import SwiftUI
 import SwiftData
 import ConfettiSwiftUI
 
+
 struct GoalsView: View {
-    @State private var motivation: Int = 1
     @Query private var goals: [Goal]
     @Environment(\.modelContext) private var context
     @State private var showAddGoalSheet = false
@@ -22,16 +22,10 @@ struct GoalsView: View {
                         /// Differentiate view between "Showing done goals" and "Hiding done goals"
                         if !settings.showDone {
                             if !goal.isCompleted {
-                                /// When taping on Goal -> GoalDetailView
-                                /// Otherwise normal Goal displayed via GoalListCell with Call-back Function for Confetti Animation
-                                NavigationLink(destination: GoalDetailView(goal: goal)) {
-                                    GoalListCell(goal: goal)
-                                }
+                                GoalRowLink(goal: goal, trigger: $trigger)
                             }
                         } else {
-                            NavigationLink(destination: GoalDetailView(goal: goal)) {
-                                GoalListCell(goal: goal)
-                            }
+                            GoalRowLink(goal: goal, trigger: $trigger)
                         }
                     }
                     /// Option to delete Goal
@@ -71,6 +65,25 @@ struct GoalsView: View {
                 SettingsManagerView(settingsManager: settings)
             }
             .confettiCannon(trigger: $trigger)
+        }
+    }
+}
+
+private struct GoalRowLink: View {
+    @Bindable var goal: Goal
+    @Binding var trigger: Int
+
+    var body: some View {
+        NavigationLink(destination: GoalDetailView(goal: goal)) {
+            GoalListCell(goal: goal, isCompleted: goal.isCompleted, onToggle: {
+                withAnimation {
+                    let was = goal.isCompleted
+                    goal.isCompleted.toggle()
+                    if !was && goal.isCompleted {
+                        trigger += 1
+                    }
+                }
+            })
         }
     }
 }

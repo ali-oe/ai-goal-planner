@@ -20,7 +20,15 @@ struct GoalDetailView: View {
                 /// Display all tasks belonging to the goal
                 List {
                     ForEach(goal.tasks) { task in
-                        TaskListCell(task: task)
+                        TaskListCell(task: task, isCompleted: task.isCompleted, onToggle: {
+                            withAnimation {
+                                let was = task.isCompleted
+                                task.isCompleted.toggle()
+                                if !was && task.isCompleted {
+                                    trigger += 1
+                                }
+                            }
+                        })
                     }
                     /// Delete Goals
                     .onDelete { offsets in
