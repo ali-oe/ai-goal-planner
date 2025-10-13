@@ -25,16 +25,12 @@ struct GoalsView: View {
                                 /// When taping on Goal -> GoalDetailView
                                 /// Otherwise normal Goal displayed via GoalListCell with Call-back Function for Confetti Animation
                                 NavigationLink(destination: GoalDetailView(goal: goal)) {
-                                    GoalListCell(goal: goal, onCompleted: {
-                                        trigger += 1
-                                    })
+                                    GoalListCell(goal: goal)
                                 }
                             }
                         } else {
                             NavigationLink(destination: GoalDetailView(goal: goal)) {
-                                GoalListCell(goal: goal, onCompleted: {
-                                    trigger += 1
-                                })
+                                GoalListCell(goal: goal)
                             }
                         }
                     }

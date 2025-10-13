@@ -20,9 +20,7 @@ struct GoalDetailView: View {
                 /// Display all tasks belonging to the goal
                 List {
                     ForEach(goal.tasks) { task in
-                        TaskListCell(task: task, onCompleted: {
-                            trigger += 1
-                        })
+                        TaskListCell(task: task)
                     }
                     /// Delete Goals
                     .onDelete { offsets in

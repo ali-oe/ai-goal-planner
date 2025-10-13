@@ -1,10 +1,3 @@
-//
-//  IntrocourseAppApp.swift
-//  IntrocourseApp
-//
-//  Created by Leon Liang on 01/10/2025.
-//
-
 import SwiftUI
 import Observation
 import os
