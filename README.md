@@ -47,9 +47,9 @@ Error handling: I used Swift functionalities like guard to ensure the correctnes
 | LLM | A LLM is an model to talk to AI. LLM's are used to create the tasks |
 
 #### Analysis Object Model
-``` 
+
 ![UML-Diagram](images/UML.png)
-``` 
+
 
 ### Architecture
 The app uses a SwiftUI architecture with SwiftData for persistent goals and tasks.
