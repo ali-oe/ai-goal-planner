@@ -2,14 +2,7 @@
 
 My name is Ali and I am studying Information Systems at TU München. I am participating at the iPraktikum.
 
-## Submission Procedure
-
-1. **Personal Repository**
-   You have been given a personal repository on GitLab to work on your app.
-
 ## Project Documentation
-
-This README serves as your primary documentation. Update it as your project evolves.
 
 ### Problem Statement (max. 500 words)
 
@@ -23,11 +16,10 @@ Besides from that, I want to be able to ask my application questions about my to
 
 
 - As a user, I want to check the tasks which I have done so that I can track my progress
-- As a user, I want to see my progress in a bar, so that I know how far my goal is away
-- As a user, I want to ask questions regarding the tasks so that I can understand everything
+- As a user, I want to see a loading screen while generating tasks, so that I know that the app is working
+- As a user, I want to check off tasks, so that I know which tasks I have already done
 - As a user, I want to give the LLM a specific goal and get a list of chunked mini tasks so that I can achieve my goals more easily
-- As a user, I want to reorder the tasks so that I can keep an clear order
-
+- As a user, I want to add tasks so that I can keep track how to achieve my goal
 
 #### Quality Attributes & External Constraints
 
@@ -51,17 +43,19 @@ Error handling: I used Swift functionalities like guard to ensure the correctnes
 | Terms    | Definition      |
 | ------------- | ------------- |
 | Goal | A Goal is a specific outcome the user wants. The tasks are designed to achieve this outcome |
-| Task | A Task describes what the user has to do in order to get a step closer to his goal. The tasks are created by an LLM and can be modified by the user |
+| Task | A Task describes what the user has to do in order to get a step closer to his goal. The tasks are created by an LLM         and can be modified by the user |
 | LLM | A LLM is an model to talk to AI. LLM's are used to create the tasks |
 
 #### Analysis Object Model
-
 ``` 
 ![UML-Diagram](images/UML.png)
 ``` 
 
 ### Architecture
-
+The app uses a SwiftUI architecture with SwiftData for persistent goals and tasks.
+Global states like Settings, Network, and Logging are provided via environment injection.
+Views focus on presentation, while logic and data management are handled in separate classes like Network and Goal
+This way the design stays clean, reactive, and scalable.
 
 
 #### Subsystem Decomposition
@@ -70,7 +64,6 @@ Error handling: I used Swift functionalities like guard to ensure the correctnes
 
 * Subsystem AIListServer — API Calls to LLM
 * Subsystem AIListApp — create Goals, Tasks
-
 
 ---
 
