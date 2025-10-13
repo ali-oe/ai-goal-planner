@@ -2,6 +2,9 @@ import SwiftUI
 import SwiftData
 import ConfettiSwiftUI
 
+/// Displays and manages a single goal.
+/// Shows all related tasks, supports editing, deletion, and AI-based task generation.
+/// Includes confetti animation when tasks or goals are completed.
 
 struct GoalDetailView: View {
     @Bindable var goal: Goal
@@ -17,7 +20,7 @@ struct GoalDetailView: View {
     var body: some View {
         NavigationStack {
             VStack {
-                /// Display all tasks belonging to the goal
+                // Display all tasks belonging to the goal
                 List {
                     ForEach(goal.tasks) { task in
                         TaskListCell(task: task, isCompleted: task.isCompleted, onToggle: {
@@ -30,7 +33,7 @@ struct GoalDetailView: View {
                             }
                         })
                     }
-                    /// Delete Goals
+                    // Delete Goals
                     .onDelete { offsets in
                         for offset in offsets {
                             logger.info("Task \(goal.tasks[offset].name) deleted")
@@ -39,23 +42,23 @@ struct GoalDetailView: View {
                     }
                 }
                 .toolbar {
-                    /// Add Task Button to add new task
+                    // Add Task Button to add new task
                     ToolbarItem {
                         Button("Add task", systemImage: "plus", action: addTask)
                     }
-                    /// Edit Button
+                    // Edit Button
                     ToolbarItem(placement: .topBarLeading) {
                         EditButton()
                     }
                 }
-                /// Show View when adding new task
+                // Show View when adding new task
                 .sheet(item: $newTask) { task in
                     NavigationStack {
                         TaskDetail(task: task)
                     }
                 }
                 .confettiCannon(trigger: $trigger)
-                /// AI createTasks Button
+                // AI createTasks Button
                 Button {
                     Task { await createTasksTapped() }
                 } label: {
@@ -64,7 +67,7 @@ struct GoalDetailView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .padding()
-                /// Alert for meaningless goal, errorMessage is different based on the case
+                // Alert for meaningless goal, errorMessage is different based on the case
                 .alert(errorMessage, isPresented: $showAlert) {
                     Button("OK", role: .cancel) {}
                 }
@@ -74,7 +77,7 @@ struct GoalDetailView: View {
         .navigationTitle(Text(goal.name))
     }
     
-    /// Adding Task to SwiftData and creating relationship
+    // Adding Task to SwiftData and creating relationship
     private func addTask() {
         let newTask = Tasks(name: "", isCompleted: false, priority: 0, goal: goal)
         context.insert(newTask)
@@ -83,14 +86,14 @@ struct GoalDetailView: View {
         logger.info("Task \(newTask.name) added to goal \(goal.name)")
     }
     private func appendGenerated(_ generated: [Tasks]) {
-        /// Save to SwiftData and attach to goal
+        // Save to SwiftData and attach to goal
         for t in generated {
             context.insert(t)
             goal.tasks.append(t)
         }
     }
     
-    /// Create Tasks based on Network output and error handling
+    // Create Tasks based on Network output and error handling
     @MainActor
     private func createTasksTapped() async {
         isLoading = true
@@ -102,7 +105,7 @@ struct GoalDetailView: View {
             return
         }
         do {
-            /// Network method puts "sinnlos" as first String if the goal does not make sense
+            // Network method puts "sinnlos" as first String if the goal does not make sense
             let generated = try await network.createList(goal: goal)
             if generated.first?.name == "sinnlos" {
                 errorMessage = "Goal ist nicht sinnvoll"
@@ -120,7 +123,7 @@ struct GoalDetailView: View {
         }
     }
     
-    /// Loading screen for API Request to be processed
+    // Loading screen for API Request to be processed
     @ViewBuilder
     private var loadingOverlay: some View {
         if isLoading {

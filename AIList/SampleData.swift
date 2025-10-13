@@ -1,6 +1,9 @@
 import Foundation
 import SwiftData
 
+/// In-memory SwiftData container used for previews and testing.
+/// Automatically seeds example goals and tasks.
+
 @MainActor
 class SampleData {
     static let shared = SampleData()

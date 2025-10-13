@@ -1,6 +1,9 @@
 import Foundation
 import SwiftData
 
+/// SwiftData model representing an individual to-do task.
+/// Stores name, completion state and an optional link to a goal.
+
 @Model
 class Tasks {
     var name: String = ""

@@ -1,6 +1,8 @@
 import Foundation
 import Observation
 
+/// Observable networking class that interacts with the LLM API.
+/// Sends prompts, parses responses, and generates task lists for given goals.
 @Observable
 class Network {
     private let baseURL: String = "https://gpu.aet.cit.tum.de"
@@ -14,17 +16,17 @@ class Network {
     }
 
     func sendMessage(text: String) async throws -> String {
-        /// Combine baseURL with endpoint
+        // Combine baseURL with endpoint
         guard let url = URL(string: baseURL + chatEndpoint) else {
             throw NetworkError.badURL
         }
-        /// Configure the request
+        // Configure the request
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
         request.addValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
 
-        /// define body
+        //define body
         let body: [String: Any] = [
             "model": model,
             "messages": [
@@ -46,7 +48,7 @@ class Network {
                 throw NetworkError.httpError(http.statusCode, String(errorText.prefix(200)))
             }
 
-            /// decode Response
+            // decode Response
             struct APIResponse: Decodable {
                 let choices: [APIResponseChoice]
             }
@@ -101,9 +103,9 @@ class Network {
         let trimmed = output.trimmingCharacters(in: .whitespacesAndNewlines)
         
         let sep_output = trimmed
-            .components(separatedBy: ",")              /// Separate at each comma
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) } /// Remove spaces
-            .filter { !$0.isEmpty }                    /// Remove empty
+            .components(separatedBy: ",")              // Separate at each comma
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) } // Remove spaces
+            .filter { !$0.isEmpty }                    // Remove empty
         
         guard !sep_output.isEmpty else {
             throw NetworkError.badServerResponse
@@ -118,7 +120,8 @@ class Network {
         return list
     }
 }
-/// for different Error types
+/// Error enumeration for handling network and decoding issues.
+/// Provides user-friendly localized messages for each error case.
 enum NetworkError: LocalizedError {
     case badURL
     case badServerResponse

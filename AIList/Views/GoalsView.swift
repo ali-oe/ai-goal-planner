@@ -2,6 +2,8 @@ import SwiftUI
 import SwiftData
 import ConfettiSwiftUI
 
+/// Root view that lists all user goals.
+/// Supports adding, deleting, filtering, navigating to goal details, and showing confetti upon completion.
 
 struct GoalsView: View {
     @Query private var goals: [Goal]
@@ -16,10 +18,10 @@ struct GoalsView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                /// Display current goals
+                // Display current goals
                 List {
                     ForEach(goals) { goal in
-                        /// Differentiate view between "Showing done goals" and "Hiding done goals"
+                        // Differentiate view between "Showing done goals" and "Hiding done goals"
                         if !settings.showDone {
                             if !goal.isCompleted {
                                 GoalRowLink(goal: goal, trigger: $trigger)
@@ -28,7 +30,7 @@ struct GoalsView: View {
                             GoalRowLink(goal: goal, trigger: $trigger)
                         }
                     }
-                    /// Option to delete Goal
+                    // Option to delete Goal
                     .onDelete { offsets in
                         for offset in offsets {
                             context.delete(goals[offset])
@@ -38,7 +40,7 @@ struct GoalsView: View {
             }
             .navigationTitle("Persönlichen Ziele")
             .toolbar {
-                /// Adding new Goal
+                // Adding new Goal
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showAddGoalSheet = true
@@ -47,7 +49,7 @@ struct GoalsView: View {
                         Image(systemName: "plus")
                     }
                 }
-                /// Clicking on Settings for "Display done goals or not" Option
+                // Clicking on Settings for "Display done goals or not" Option
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
                         showingSettings = true
@@ -57,7 +59,7 @@ struct GoalsView: View {
                     }
                 }
             }
-            /// Display Different Views whenever the Buttons are clicked
+            // Display Different Views whenever the Buttons are clicked
             .sheet(isPresented: $showAddGoalSheet) {
                 AddGoalView(goal: newGoal)
             }

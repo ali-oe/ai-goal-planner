@@ -1,6 +1,9 @@
 import Foundation
 import SwiftData
 
+/// SwiftData model representing a user goal.
+/// Contains a title, completion state, and a list of related tasks.
+
 @Model
 class Goal {
     var name: String
