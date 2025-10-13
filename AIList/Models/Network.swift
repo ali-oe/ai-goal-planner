@@ -99,9 +99,6 @@ class Network {
 
         let output: String = try await sendMessage(text: prompt)
         let trimmed = output.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmed.lowercased() == "sinnlos" {
-            throw NetworkError.httpError(422, "sinnlos")
-        }
         
         let sep_output = trimmed
             .components(separatedBy: ",")              /// Separate at each comma
