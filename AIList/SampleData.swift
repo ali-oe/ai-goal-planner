@@ -1,12 +1,8 @@
-//
-//  SampleData.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 09.10.25.
-//
-
 import Foundation
 import SwiftData
+
+/// In-memory SwiftData container used for previews and testing.
+/// Automatically seeds example goals and tasks.
 
 @MainActor
 class SampleData {

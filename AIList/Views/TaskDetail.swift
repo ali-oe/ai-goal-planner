@@ -1,11 +1,7 @@
-//
-//  TaskDetail.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 09.10.25.
-//
-
 import SwiftUI
+
+/// Inline editor for a task.
+/// Allows users to modify the task name or cancel creation safely without leaving orphaned data.
 
 struct TaskDetail: View {
     @Bindable var task: Tasks

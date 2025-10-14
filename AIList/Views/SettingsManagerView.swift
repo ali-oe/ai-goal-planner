@@ -1,12 +1,7 @@
-//
-//  SettingsManagerView.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 12.10.25.
-//
-
 import SwiftUI
 
+/// Simple settings screen providing a toggle to show or hide completed goals.
+/// Includes a button to close the sheet.
 struct SettingsManagerView: View {
     @Environment(\.dismiss) private var dismiss
     @Bindable var settingsManager: SettingsManager

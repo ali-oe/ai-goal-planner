@@ -1,39 +1,24 @@
-//
-//  GoalListRow.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 09.10.25.
-//
-
 import SwiftUI
 
+/// Stateless SwiftUI cell displaying a goal with a circular completion toggle.
+/// Used inside lists for a clean, minimal goal representation.
 struct GoalListCell: View {
-    @Bindable var goal: Goal
-    var onCompleted: (() -> Void)?
-    @Environment(\.logger) private var logger
+    var goal: Goal
+    let isCompleted: Bool
+    let onToggle: () -> Void
 
     var body: some View {
         HStack {
             // Toggle animation for Checkbox
-            Button {
-                withAnimation {
-                    let was = goal.isCompleted
-                    goal.isCompleted.toggle()
-                    logger.info("Checkbox for goal \(goal.name) toggled")
-                    if !was && goal.isCompleted { onCompleted?() }
-                }
-            } label: {
-                Image(systemName: goal.isCompleted ? "checkmark.circle.fill" : "circle")
-                    .imageScale(.large)
+            Button(action: onToggle) {
+                Image(systemName: isCompleted ? "checkmark.circle.fill" : "circle")
             }
             .buttonStyle(.plain)
-
-            
             Text(goal.name.isEmpty ? "Neues Ziel" : goal.name)
         }
     }
 }
 
 #Preview {
-    GoalListCell(goal: SampleData.shared.goal)
+    GoalListCell(goal: SampleData.shared.goal, isCompleted: SampleData.shared.goal.isCompleted, onToggle: {})
 }

@@ -1,13 +1,8 @@
-//
-//  Network.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 10.10.25.
-//
-
 import Foundation
 import Observation
 
+/// Observable networking class that interacts with the LLM API.
+/// Sends prompts, parses responses, and generates task lists for given goals.
 @Observable
 class Network {
     private let baseURL: String = "https://gpu.aet.cit.tum.de"
@@ -31,7 +26,7 @@ class Network {
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
         request.addValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
 
-        // define body
+        //define body
         let body: [String: Any] = [
             "model": model,
             "messages": [
@@ -106,9 +101,6 @@ class Network {
 
         let output: String = try await sendMessage(text: prompt)
         let trimmed = output.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmed.lowercased() == "sinnlos" {
-            throw NetworkError.httpError(422, "sinnlos")
-        }
         
         let sep_output = trimmed
             .components(separatedBy: ",")              // Separate at each comma
@@ -128,7 +120,8 @@ class Network {
         return list
     }
 }
-
+/// Error enumeration for handling network and decoding issues.
+/// Provides user-friendly localized messages for each error case.
 enum NetworkError: LocalizedError {
     case badURL
     case badServerResponse

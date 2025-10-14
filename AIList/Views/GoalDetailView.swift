@@ -1,14 +1,10 @@
-//
-//  GoalDetailView.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 08.10.25.
-//
-
 import SwiftUI
 import SwiftData
 import ConfettiSwiftUI
 
+/// Displays and manages a single goal.
+/// Shows all related tasks, supports editing, deletion, and AI-based task generation.
+/// Includes confetti animation when tasks or goals are completed.
 
 struct GoalDetailView: View {
     @Bindable var goal: Goal
@@ -16,8 +12,9 @@ struct GoalDetailView: View {
     @Environment(Network.self) private var network
     @State private var newTask: Tasks?
     @State private var trigger: Int = 0
-    @State private var showSinnlosAlert: Bool = false
-    @State private var showAPIKeyAlert: Bool = false
+    @State private var showAlert: Bool = false
+    @State private var errorMessage = ""
+    @State private var isLoading = false
     @Environment(\.logger) private var logger
 
     var body: some View {
@@ -26,8 +23,14 @@ struct GoalDetailView: View {
                 // Display all tasks belonging to the goal
                 List {
                     ForEach(goal.tasks) { task in
-                        TaskListCell(task: task, onCompleted: {
-                            trigger += 1
+                        TaskListCell(task: task, isCompleted: task.isCompleted, onToggle: {
+                            withAnimation {
+                                let was = task.isCompleted
+                                task.isCompleted.toggle()
+                                if !was && task.isCompleted {
+                                    trigger += 1
+                                }
+                            }
                         })
                     }
                     // Delete Goals
@@ -39,7 +42,7 @@ struct GoalDetailView: View {
                     }
                 }
                 .toolbar {
-                    // Add Task Button
+                    // Add Task Button to add new task
                     ToolbarItem {
                         Button("Add task", systemImage: "plus", action: addTask)
                     }
@@ -57,40 +60,19 @@ struct GoalDetailView: View {
                 .confettiCannon(trigger: $trigger)
                 // AI createTasks Button
                 Button {
-                    Task {
-                        if network.apiKey.isEmpty {
-                            logger.error("API Key fehlt – Tasks werden nicht generiert")
-                            showAPIKeyAlert = true
-                            return
-                        }
-                        do {
-                            let generated = try await network.createList(goal: goal)
-                            // Check for “sinnlos” case
-                            if generated.first?.name == "sinnlos" {
-                                showSinnlosAlert = true
-                                return
-                            }
-                            appendGenerated(generated)
-                        } catch {
-                            // Wenn der Fehler dem "sinnlos"-Fall entspricht, zeige den Alert.
-                            showSinnlosAlert = true
-                            print("Network error:", error)
-                        }
-                    }
+                    Task { await createTasksTapped() }
                 } label: {
                     Label("Tasks kreieren", systemImage: "sparkles")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .padding()
-                // Alert for meaningless goal
-                .alert("Goal ist nicht sinnvoll", isPresented: $showSinnlosAlert) {
-                    Button("OK", role: .cancel) {}
-                }
-                .alert("API-Key fehlt", isPresented: $showAPIKeyAlert) {
+                // Alert for meaningless goal, errorMessage is different based on the case
+                .alert(errorMessage, isPresented: $showAlert) {
                     Button("OK", role: .cancel) {}
                 }
             }
+            .overlay { loadingOverlay }
         }
         .navigationTitle(Text(goal.name))
     }
@@ -108,6 +90,51 @@ struct GoalDetailView: View {
         for t in generated {
             context.insert(t)
             goal.tasks.append(t)
+        }
+    }
+    
+    // Create Tasks based on Network output and error handling
+    @MainActor
+    private func createTasksTapped() async {
+        isLoading = true
+        if network.apiKey.isEmpty {
+            logger.error("API Key fehlt – Tasks werden nicht generiert")
+            errorMessage = "API Key fehlt"
+            showAlert = true
+            isLoading = false
+            return
+        }
+        do {
+            // Network method puts "sinnlos" as first String if the goal does not make sense
+            let generated = try await network.createList(goal: goal)
+            if generated.first?.name == "sinnlos" {
+                errorMessage = "Goal ist nicht sinnvoll"
+                showAlert = true
+                isLoading = false
+                return
+            }
+            appendGenerated(generated)
+            isLoading = false
+        } catch {
+            showAlert = true
+            errorMessage = "Netzwerk Fehler"
+            print("Network error:", error)
+            isLoading = false
+        }
+    }
+    
+    // Loading screen for API Request to be processed
+    @ViewBuilder
+    private var loadingOverlay: some View {
+        if isLoading {
+            ZStack {
+                VStack {
+                    ProgressView("Wird erstellt…")
+                        .progressViewStyle(.circular)
+                    Text("Bitte warten")
+                }
+                .padding()
+            }
         }
     }
 }

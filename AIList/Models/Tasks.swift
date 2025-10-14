@@ -1,12 +1,8 @@
-//
-//  Task.swift
-//  AIList
-//
-//  Created by Ali Ötgün on 08.10.25.
-//
-
 import Foundation
 import SwiftData
+
+/// SwiftData model representing an individual to-do task.
+/// Stores name, completion state and an optional link to a goal.
 
 @Model
 class Tasks {
