@@ -1,5 +1,3 @@
-
-
 import SwiftUI
 
 /// Simple settings screen providing a toggle to show or hide completed goals.
