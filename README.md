@@ -23,7 +23,7 @@ Besides from that, I want to be able to ask my application questions about my to
 
 #### Quality Attributes & External Constraints
 
-Responsible AI usage: I used AI to explain me Swift Features that I was not aware of (![ChatGPT Beispiel 1](images/Chat1.png)). Furthermore I used AI to discuss my further steps and which steps make sense in regard of my goals (![ChatGPT Beispiel 2](images/Chat2.png)). Apart from that I used AI to explain why my code did not work and explain my mistake so that I can avoid doing them in the future (![ChatGPT Beispiel 3](images/Chat3.png))
+Responsible AI usage: I used AI to explain me Swift Features that I was not aware of <img src="images/Chat1.png" alt="ChatGPT Beispiel 1" width="300"/>. Furthermore I used AI to discuss my further steps and which steps make sense in regard of my goals (![ChatGPT Beispiel 2](images/Chat2.png)). Apart from that I used AI to explain why my code did not work and explain my mistake so that I can avoid doing them in the future (![ChatGPT Beispiel 3](images/Chat3.png))
 
 HIG usability: I used Standard SwiftUI patterns like NavigationStack, List, Form and clear toolbar actions (plus/gear) and SF Symbols for affordance. Evidence: GoalsView or basically an other view
 
