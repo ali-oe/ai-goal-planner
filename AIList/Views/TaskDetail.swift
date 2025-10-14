@@ -10,7 +10,7 @@ struct TaskDetail: View {
     @Environment(\.logger) private var logger
 
     var body: some View {
-        //Form for adding new task
+        // Form for adding new task
         Form {
             TextField("Task", text: $task.name)
                 .autocorrectionDisabled()
